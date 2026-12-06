@@ -3336,3 +3336,104 @@ section.wiki-hero:first-of-type,
         padding: 22px 20px;
     }
 }
+
+
+/* =========================================
+   ACCESIBILIDAD: SKIP LINK
+   ========================================= */
+.skip-link {
+    position: fixed;
+    top: -100px;
+    left: 16px;
+    z-index: 10000;
+    background: var(--color-gold);
+    color: #0b0c10;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 10px 18px;
+    border-radius: 6px;
+    text-decoration: none;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.7);
+    transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+    top: 14px;
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+}
+
+/* =========================================
+   GALERÍA DE CAPTURAS IN-GAME (LIGHTBOX)
+   ========================================= */
+.gallery-screenshots-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 36px;
+}
+
+.gallery-shot {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    padding: 0;
+    border: 1px solid rgba(212, 175, 55, 0.25);
+    border-radius: 10px;
+    overflow: hidden;
+    background: #0b0c10;
+    cursor: pointer;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.gallery-shot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+}
+
+.gallery-shot-caption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 26px 14px 12px;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(11, 12, 16, 0.92) 85%);
+    color: #f3e5ab;
+    font-family: var(--font-heading);
+    font-size: 0.88rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-align: left;
+}
+
+.gallery-shot:hover,
+.gallery-shot:focus-visible {
+    transform: translateY(-4px);
+    border-color: var(--color-gold);
+    box-shadow: 0 12px 28px rgba(212, 175, 55, 0.2);
+}
+
+.gallery-shot:hover img {
+    transform: scale(1.06);
+}
+
+@media (max-width: 900px) {
+    .gallery-screenshots-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    .gallery-screenshots-grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -16,7 +16,7 @@
     <meta property="og:title" content="Arcanus Online - MMORPG Argentum Online 2026 | Sucesor Tierras del Sur">
     <meta property="og:description"
         content="El auténtico MMORPG argentino basado en Argentum Online. Mismas mecánicas y esencia de Tierras del Sur con motor renovado. ¡Descarga gratis!">
-    <meta property="og:image" content="https://arcanusonline.com/img/arcanus_logo.png">
+    <meta property="og:image" content="https://arcanusonline.com/img/fondo_banner.png">
     <meta property="og:image:alt" content="Arcanus Online - Sucesor de Argentum Online y Tierras del Sur">
     <meta property="og:locale" content="es_AR">
     <meta name="facebook-domain-verification" content="uf2v1p4u08ghqhwwqwlr00ocghlqx9" />
@@ -27,7 +27,7 @@
     <meta property="twitter:title" content="Arcanus Online - MMORPG Argentum Online 2026 | Sucesor Tierras del Sur">
     <meta property="twitter:description"
         content="El auténtico MMORPG argentino basado en Argentum Online. Motor renovado, PvP épico. ¡Descarga gratis!">
-    <meta property="twitter:image" content="https://arcanusonline.com/img/arcanus_logo.png">
+    <meta property="twitter:image" content="https://arcanusonline.com/img/fondo_banner.png">
     <meta property="twitter:image:alt" content="Arcanus Online - Sucesor de Argentum Online">
 
     <!-- SEO Avanzado y Metadatos Adicionales -->
@@ -79,7 +79,7 @@
       "isFamilyFriendly": "false",
       "playMode": "MultiPlayer",
       "datePublished": "2025-08-29",
-      "dateModified": "2026-07-21"
+      "dateModified": "2026-10-29"
     }
     </script>
 
@@ -193,6 +193,8 @@
 </head>
 
 <body>
+    <!-- BUILD:HEADER -->
+    <a class="skip-link" href="#main-content">Saltar al contenido</a>
     <header>
         <nav class="container top-nav" aria-label="Navegación principal">
             <a href="/" class="logo-wrap" aria-label="Ir al inicio de Arcanus Online">
@@ -204,7 +206,7 @@
                 <li><a href="/#hero">Inicio</a></li>
                 <li><a href="/#about">¿Qué es?</a></li>
                 <li><a href="/#noticias">Noticias</a></li>
-                <li><a href="/#gallery">Contenido</a></li>
+                <li><a href="/#gallery">Galería</a></li>
                 <li><a href="/#faq">FAQ</a></li>
                 <li><a href="/#descarga">Descarga</a></li>
                 <li><a href="colaborar.html">Colaborar</a></li>
@@ -212,16 +214,17 @@
                 <li><a href="wiki.html">Wiki</a></li>
                 <li><a href="https://discord.com/invite/DYFFeHKyw7" target="_blank" rel="noopener noreferrer">Discord</a></li>
             </ul>
-            <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-menu"><i class="fas fa-bars"></i></button>
+            <button type="button" class="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-menu"><i class="fas fa-bars" aria-hidden="true"></i></button>
         </nav>
     </header>
+    <!-- /BUILD:HEADER -->
 
-    <main>
+    <main id="main-content">
         <!-- 1. HERO - Gancho emocional -->
         <section id="hero">
             <div class="hero-content">
                 <p class="hero-overline">El legado continúa</p>
-                <h1>Arcanus Online <br> La Revolucion</h1>
+                <h1>Arcanus Online <br> La Revolución</h1>
                 <div class="hero-story" aria-label="Propuesta de valor de Arcanus Online">
                     <p><strong>Arcanus Online nace de la experiencia de referentes de Tierras del Sur</strong>, trayendo
                         la mística de los grandes servidores a una nueva era.</p>
@@ -241,6 +244,7 @@
                     <li>Desarrollo impulsado por Jugadores</li>
                 </ul>
 
+                <!-- BUILD:HERO_CTA -->
                 <div class="hero-cta">
                     <a href="#descarga" class="btn btn-large download-btn github-btn"
                         aria-label="Descargar Arcanus Online v0.9.0.1001">
@@ -256,6 +260,7 @@
                         <i class="fab fa-discord" aria-hidden="true"></i> Unirse al Discord
                     </a>
                 </div>
+                <!-- /BUILD:HERO_CTA -->
             </div>
         </section>
 
@@ -294,15 +299,79 @@
                 <p>Últimas novedades, eventos y actualizaciones del juego</p>
             </header>
             <div class="news-grid" id="news-grid">
-                <!-- Las noticias se cargan dinámicamente desde data/noticias.json -->
+                <!-- BUILD:NOTICIAS -->
+                <article class="news-card" data-news-id="4" tabindex="0" role="button" aria-label="Leer noticia: ¡Actualización de Balance!">
+                    <div class="news-card-image"><img src="img/6.png" alt="¡Actualización de Balance!" loading="lazy"></div>
+                    <div class="news-card-body">
+                        <div class="news-card-top">
+                            <span class="news-card-category">Notas del parche</span>
+                            <span class="news-card-date">18 MAR 2026</span>
+                        </div>
+                        <h3 class="news-card-title">¡Actualización de Balance!</h3>
+                        <p class="news-card-excerpt">Queremos contarles que en los últimos meses hemos trabajado mucho sobre clases, armas, hechizos, resistencia mágica, objetos y bonificadores de raza para seguir mejorando el balance general del juego.</p>
+                        <div class="news-card-footer">
+                            <span class="news-card-author">por Aygron</span>
+                            <span class="news-card-readmore">Leer más &rarr;</span>
+                        </div>
+                    </div>
+                </article>
+                <article class="news-card" data-news-id="1" tabindex="0" role="button" aria-label="Leer noticia: ¡Bienvenidos a todos los que se suman día a día a nuestra comunidad! ⚔️">
+                    <div class="news-card-image"><img src="img/4.png" alt="¡Bienvenidos a todos los que se suman día a día a nuestra comunidad! ⚔️" loading="lazy"></div>
+                    <div class="news-card-body">
+                        <div class="news-card-top">
+                            <span class="news-card-category">Comunidad</span>
+                            <span class="news-card-date">10 MAR 2026</span>
+                        </div>
+                        <h3 class="news-card-title">¡Bienvenidos a todos los que se suman día a día a nuestra comunidad! ⚔️</h3>
+                        <p class="news-card-excerpt">Las fuerzas oscuras comienzan a despertar. Durante un horario limitado, portales al Inframundo aparecerán en distintos puntos del mundo.</p>
+                        <div class="news-card-footer">
+                            <span class="news-card-author">por Aygron</span>
+                            <span class="news-card-readmore">Leer más &rarr;</span>
+                        </div>
+                    </div>
+                </article>
+                <article class="news-card" data-news-id="2" tabindex="0" role="button" aria-label="Leer noticia: Convocatoria abierta – Equipo Arcanus Online">
+                    <div class="news-card-image"><img src="img/1.png" alt="Convocatoria abierta – Equipo Arcanus Online" loading="lazy"></div>
+                    <div class="news-card-body">
+                        <div class="news-card-top">
+                            <span class="news-card-category">Comunidad</span>
+                            <span class="news-card-date">12 NOV 2025</span>
+                        </div>
+                        <h3 class="news-card-title">Convocatoria abierta – Equipo Arcanus Online</h3>
+                        <p class="news-card-excerpt">¿Querés formar parte del desarrollo de Arcanus Online? Estamos incorporando nuevos colaboradores para distintas áreas del proyecto.</p>
+                        <div class="news-card-footer">
+                            <span class="news-card-author">por Aygron</span>
+                            <span class="news-card-readmore">Leer más &rarr;</span>
+                        </div>
+                    </div>
+                </article>
+                <article class="news-card news-card-hidden" data-news-id="3" tabindex="0" role="button" aria-label="Leer noticia: Nota del equipo de Arcanus Online">
+                    <div class="news-card-image"><img src="img/fondo_banner.png" alt="Nota del equipo de Arcanus Online" loading="lazy"></div>
+                    <div class="news-card-body">
+                        <div class="news-card-top">
+                            <span class="news-card-category">Comunidad</span>
+                            <span class="news-card-date">16 OCT 2025</span>
+                        </div>
+                        <h3 class="news-card-title">Nota del equipo de Arcanus Online</h3>
+                        <p class="news-card-excerpt">Queremos contarles algo con total transparencia.</p>
+                        <div class="news-card-footer">
+                            <span class="news-card-author">por Aygron</span>
+                            <span class="news-card-readmore">Leer más &rarr;</span>
+                        </div>
+                    </div>
+                </article>
+                <button type="button" class="news-show-more" id="news-show-more">
+                    <i class="fas fa-newspaper" aria-hidden="true"></i> Ver noticias anteriores (1 más)
+                </button>
+                <!-- /BUILD:NOTICIAS -->
             </div>
         </section>
 
         <!-- Modal de noticia completa -->
-        <div id="news-modal" class="news-modal" role="dialog" aria-modal="true" aria-hidden="true">
-            <div class="news-modal-overlay" onclick="closeNewsModal()"></div>
+        <div id="news-modal" class="news-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modal-title">
+            <div class="news-modal-overlay" data-news-close></div>
             <div class="news-modal-content">
-                <button class="news-modal-close" onclick="closeNewsModal()" aria-label="Cerrar noticia">&times;</button>
+                <button type="button" class="news-modal-close" data-news-close aria-label="Cerrar noticia">&times;</button>
                 <div class="news-modal-header">
                     <span class="news-modal-category" id="modal-category"></span>
                     <span class="news-modal-date" id="modal-date"></span>
@@ -316,23 +385,51 @@
                     <span id="modal-author"></span>
                     <div class="news-modal-social">
                         <span>MÁS MANERAS DE CONECTAR:</span>
-                        <a href="https://www.facebook.com/ArcanusOnline/" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a>
-                        <a href="https://www.twitch.tv/arcanusonline" target="_blank" rel="noopener noreferrer"><i class="fab fa-twitch"></i></a>
-                        <a href="https://x.com/ArcanusOnline_" target="_blank" rel="noopener noreferrer"><i class="fab fa-twitter"></i></a>
-                        <a href="https://www.youtube.com/@ArcanusOnline" target="_blank" rel="noopener noreferrer"><i class="fab fa-youtube"></i></a>
-                        <a href="https://discord.com/invite/DYFFeHKyw7" target="_blank" rel="noopener noreferrer"><i class="fab fa-discord"></i></a>
-                        <a href="https://instagram.com/arcanusonline" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.facebook.com/ArcanusOnline/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+                        <a href="https://www.twitch.tv/arcanusonline" target="_blank" rel="noopener noreferrer" aria-label="Twitch"><i class="fab fa-twitch" aria-hidden="true"></i></a>
+                        <a href="https://x.com/ArcanusOnline_" target="_blank" rel="noopener noreferrer" aria-label="X"><i class="fab fa-twitter" aria-hidden="true"></i></a>
+                        <a href="https://www.youtube.com/@ArcanusOnline" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+                        <a href="https://discord.com/invite/DYFFeHKyw7" target="_blank" rel="noopener noreferrer" aria-label="Discord"><i class="fab fa-discord" aria-hidden="true"></i></a>
+                        <a href="https://instagram.com/arcanusonline" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- 4. GALERÍA - Contenido en redes -->
+        <!-- 4. GALERÍA - Capturas in-game + Contenido en redes -->
         <section id="gallery" class="container">
             <header class="section-header">
                 <h2>Galería y Contenido</h2>
-                <p>Mirá gameplay, capturas y streams de Arcanus Online en nuestras redes</p>
+                <p>Capturas reales del juego, agites masivos y streams de la comunidad</p>
             </header>
+
+            <div class="gallery-screenshots-grid" aria-label="Capturas reales de Arcanus Online">
+                <button type="button" class="gallery-shot" data-lightbox-index="1" aria-label="Ver captura 1: Combate PvP en Arcanus Online">
+                    <img src="img/1.png" alt="Combate PvP entre jugadores en Arcanus Online" loading="lazy">
+                    <span class="gallery-shot-caption"><i class="fas fa-expand" aria-hidden="true"></i> Agites PvP</span>
+                </button>
+                <button type="button" class="gallery-shot" data-lightbox-index="2" aria-label="Ver captura 2: Batallas multitudinarias">
+                    <img src="img/2.png" alt="Batalla multitudinaria en zona de conflicto" loading="lazy">
+                    <span class="gallery-shot-caption"><i class="fas fa-expand" aria-hidden="true"></i> Batallas Masivas</span>
+                </button>
+                <button type="button" class="gallery-shot" data-lightbox-index="4" aria-label="Ver captura 4: Eventos con la comunidad">
+                    <img src="img/4.png" alt="Evento oficial con el staff y jugadores en Arcanus Online" loading="lazy">
+                    <span class="gallery-shot-caption"><i class="fas fa-expand" aria-hidden="true"></i> Eventos Oficiales</span>
+                </button>
+                <button type="button" class="gallery-shot" data-lightbox-index="6" aria-label="Ver captura 6: Combate y hechizos clásicos">
+                    <img src="img/6.png" alt="Lanzamiento de hechizos y PvP clásico en Arcanus Online" loading="lazy">
+                    <span class="gallery-shot-caption"><i class="fas fa-expand" aria-hidden="true"></i> Magia &amp; Drop</span>
+                </button>
+                <button type="button" class="gallery-shot" data-lightbox-index="3" aria-label="Ver captura 3: Mazmorras y tesoros">
+                    <img src="img/3.png" alt="Exploración de mazmorras en Arcanus Online" loading="lazy">
+                    <span class="gallery-shot-caption"><i class="fas fa-expand" aria-hidden="true"></i> Mazmorras</span>
+                </button>
+                <button type="button" class="gallery-shot" data-lightbox-index="8" aria-label="Ver captura 8: Exploración del mundo abierto">
+                    <img src="img/8.png" alt="Mundo abierto y exploración en Arcanus Online" loading="lazy">
+                    <span class="gallery-shot-caption"><i class="fas fa-expand" aria-hidden="true"></i> Mundo Abierto</span>
+                </button>
+            </div>
+
             <div class="gallery-social-grid">
                 <a href="https://www.instagram.com/explore/search/keyword/?q=%23arcanusonline" target="_blank" rel="noopener noreferrer" class="gallery-social-card gallery-instagram">
                     <div class="gallery-social-icon">
@@ -379,54 +476,54 @@
             </header>
             <div class="faq-container">
                 <div class="faq-item">
-                    <button class="faq-question" onclick="toggleFAQ(this)" aria-expanded="false">
+                    <button type="button" class="faq-question" aria-expanded="false">
                         <span>¿Arcanus Online es lo mismo que Argentum Online?</span>
-                        <i class="fas fa-chevron-down"></i>
+                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
                     </button>
                     <div class="faq-answer">
                         <p>Arcanus Online está basado en Argentum Online y mantiene sus mecánicas, gráficos e intervalos clásicos. Es el sucesor espiritual desarrollado por el staff de Tierras del Sur, con un motor gráfico renovado para mejor rendimiento. Si jugaste AO, te vas a sentir como en casa.</p>
                     </div>
                 </div>
                 <div class="faq-item">
-                    <button class="faq-question" onclick="toggleFAQ(this)" aria-expanded="false">
+                    <button type="button" class="faq-question" aria-expanded="false">
                         <span>¿Cómo descargo Arcanus Online gratis?</span>
-                        <i class="fas fa-chevron-down"></i>
+                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
                     </button>
                     <div class="faq-answer">
                         <p>Podés descargar Arcanus Online completamente gratis desde nuestra página. Ofrecemos el instalador por GitHub, MEGA y MediaFire. Solo descargá, instalá y creá tu cuenta para empezar a jugar en minutos. No hay costos ocultos ni suscripciones.</p>
                     </div>
                 </div>
                 <div class="faq-item">
-                    <button class="faq-question" onclick="toggleFAQ(this)" aria-expanded="false">
+                    <button type="button" class="faq-question" aria-expanded="false">
                         <span>¿Qué relación tiene Arcanus con Tierras del Sur?</span>
-                        <i class="fas fa-chevron-down"></i>
+                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
                     </button>
                     <div class="faq-answer">
                         <p>El equipo detrás de Arcanus Online está compuesto por miembros del staff que administraron Tierras del Sur, uno de los servidores de Argentum Online más populares y longevos de Argentina. Traemos toda esa experiencia para crear un juego mejor y más estable.</p>
                     </div>
                 </div>
                 <div class="faq-item">
-                    <button class="faq-question" onclick="toggleFAQ(this)" aria-expanded="false">
+                    <button type="button" class="faq-question" aria-expanded="false">
                         <span>¿Qué requisitos necesito para jugar?</span>
-                        <i class="fas fa-chevron-down"></i>
+                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
                     </button>
                     <div class="faq-answer">
                         <p>Arcanus Online funciona en casi cualquier PC con Windows 7 o superior. Los requisitos mínimos son: Intel Core i3, 4 GB de RAM y una tarjeta gráfica compatible con DirectX 9.0c. Gracias a nuestro motor optimizado, incluso equipos antiguos pueden correrlo de manera fluida.</p>
                     </div>
                 </div>
                 <div class="faq-item">
-                    <button class="faq-question" onclick="toggleFAQ(this)" aria-expanded="false">
+                    <button type="button" class="faq-question" aria-expanded="false">
                         <span>¿El juego tiene Pay-to-Win o microtransacciones?</span>
-                        <i class="fas fa-chevron-down"></i>
+                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
                     </button>
                     <div class="faq-answer">
                         <p>No. Arcanus Online es 100% gratuito y no tiene mecánicas Pay-to-Win. Todo el contenido del juego es accesible para todos los jugadores por igual. Las donaciones son voluntarias y solo ofrecen beneficios cosméticos que no afectan el gameplay.</p>
                     </div>
                 </div>
                 <div class="faq-item">
-                    <button class="faq-question" onclick="toggleFAQ(this)" aria-expanded="false">
+                    <button type="button" class="faq-question" aria-expanded="false">
                         <span>¿Cuántos jugadores tiene Arcanus Online?</span>
-                        <i class="fas fa-chevron-down"></i>
+                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
                     </button>
                     <div class="faq-answer">
                         <p>Arcanus Online cuenta con una comunidad activa y creciente. Nuestro servidor tiene jugadores conectados las 24 horas y organizamos eventos semanales. Unite al Discord para ver la actividad en tiempo real y conectar con otros jugadores.</p>
@@ -446,7 +543,7 @@
 
             <div class="download-section-main">
                 <div class="security-notice">
-                    <i class="fas fa-shield-alt"></i>
+                    <i class="fas fa-shield-alt" aria-hidden="true"></i>
                     <span>Todos nuestros archivos son 100% seguros. Verificados por VirusTotal.</span>
                 </div>
 
@@ -486,29 +583,29 @@
                 </div>
 
                 <div class="security-buttons">
-                    <h3><i class="fas fa-shield-virus"></i> Verificación de Seguridad</h3>
+                    <h3><i class="fas fa-shield-virus" aria-hidden="true"></i> Verificación de Seguridad</h3>
                     <p>Comprueba la seguridad de nuestros archivos en VirusTotal:</p>
                     <div class="security-grid">
                         <a href="https://www.virustotal.com/gui/file/47719b20772b0b4b6fcaa4b30ef0221242e726e640de033238741ab36792231f"
                             target="_blank" rel="noopener noreferrer" class="security-btn virustotal-btn"
                             aria-label="Ver análisis de VirusTotal del Instalador">
-                            <i class="fas fa-virus"></i>
+                            <i class="fas fa-virus" aria-hidden="true"></i>
                             <span>
                                 <strong>Instalador</strong><br>
                                 <small>Análisis completo</small>
                             </span>
-                            <i class="fas fa-external-link-alt"></i>
+                            <i class="fas fa-external-link-alt" aria-hidden="true"></i>
                         </a>
 
                         <a href="https://www.virustotal.com/gui/file/a6338fb4c5883f253b272d83542a9fe26916f52e33feefba101f35e0f8c96fc1"
                             target="_blank" rel="noopener noreferrer" class="security-btn virustotal-btn"
                             aria-label="Ver análisis de VirusTotal del Cliente">
-                            <i class="fas fa-virus"></i>
+                            <i class="fas fa-virus" aria-hidden="true"></i>
                             <span>
                                 <strong>Cliente del Juego</strong><br>
                                 <small>Análisis completo</small>
                             </span>
-                            <i class="fas fa-external-link-alt"></i>
+                            <i class="fas fa-external-link-alt" aria-hidden="true"></i>
                         </a>
                     </div>
                 </div>
@@ -522,7 +619,7 @@
             </header>
             <div class="requirements-grid">
                 <article class="req-card">
-                    <h3><i class="fas fa-desktop"></i> Mínimos</h3>
+                    <h3><i class="fas fa-desktop" aria-hidden="true"></i> Mínimos</h3>
                     <ul>
                         <li><strong>SO:</strong> Windows 7/8/10/11 (64-bit)</li>
                         <li><strong>Procesador:</strong> Intel Core i3 o AMD equivalente</li>
@@ -534,7 +631,7 @@
                     </ul>
                 </article>
                 <article class="req-card">
-                    <h3><i class="fas fa-rocket"></i> Recomendados</h3>
+                    <h3><i class="fas fa-rocket" aria-hidden="true"></i> Recomendados</h3>
                     <ul>
                         <li><strong>SO:</strong> Windows 10/11 (64-bit)</li>
                         <li><strong>Procesador:</strong> Intel Core i5 o AMD Ryzen 5</li>
@@ -547,7 +644,7 @@
                 </article>
             </div>
             <div class="req-note">
-                <i class="fas fa-info-circle"></i>
+                <i class="fas fa-info-circle" aria-hidden="true"></i>
                 <p>Arcanus Online utiliza un motor gráfico optimizado que funciona en la mayoría de PCs modernos y muchos equipos antiguos. Recomendamos usar <strong>SSD</strong> para tiempos de carga más rápidos.</p>
             </div>
         </section>
@@ -555,19 +652,20 @@
 
     </main>
 
+    <!-- BUILD:FOOTER -->
     <footer>
         <div class="container">
             <div class="footer-content">
                 <div class="footer-column">
                     <h4>SÍGUENOS</h4>
                     <div class="social-icons">
-                        <a href="https://instagram.com/arcanusonline" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
-                        <a href="https://www.threads.net/@arcanusonline" target="_blank" rel="noopener noreferrer"><i class="fab fa-threads"></i></a>
-                        <a href="https://www.facebook.com/ArcanusOnline/" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a>
-                        <a href="https://x.com/ArcanusOnline_" target="_blank" rel="noopener noreferrer"><i class="fab fa-twitter"></i></a>
-                        <a href="https://www.youtube.com/@ArcanusOnline" target="_blank" rel="noopener noreferrer"><i class="fab fa-youtube"></i></a>
-                        <a href="https://www.twitch.tv/arcanusonline" target="_blank" rel="noopener noreferrer"><i class="fab fa-twitch"></i></a>
-                        <a href="https://discord.com/invite/DYFFeHKyw7" target="_blank" rel="noopener noreferrer"><i class="fab fa-discord"></i></a>
+                        <a href="https://instagram.com/arcanusonline" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Arcanus Online"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                        <a href="https://www.threads.net/@arcanusonline" target="_blank" rel="noopener noreferrer" aria-label="Threads de Arcanus Online"><i class="fab fa-threads" aria-hidden="true"></i></a>
+                        <a href="https://www.facebook.com/ArcanusOnline/" target="_blank" rel="noopener noreferrer" aria-label="Facebook de Arcanus Online"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+                        <a href="https://x.com/ArcanusOnline_" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter) de Arcanus Online"><i class="fab fa-twitter" aria-hidden="true"></i></a>
+                        <a href="https://www.youtube.com/@ArcanusOnline" target="_blank" rel="noopener noreferrer" aria-label="YouTube de Arcanus Online"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+                        <a href="https://www.twitch.tv/arcanusonline" target="_blank" rel="noopener noreferrer" aria-label="Twitch de Arcanus Online"><i class="fab fa-twitch" aria-hidden="true"></i></a>
+                        <a href="https://discord.com/invite/DYFFeHKyw7" target="_blank" rel="noopener noreferrer" aria-label="Discord oficial de Arcanus Online"><i class="fab fa-discord" aria-hidden="true"></i></a>
                     </div>
                 </div>
                 <div class="footer-column">
@@ -592,12 +690,13 @@
             </div>
         </div>
     </footer>
+    <!-- /BUILD:FOOTER -->
 
     <script src="js/main.js"></script>
 
     <!-- The Lightbox -->
-    <div id="myLightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
-        <button class="close cursor" onclick="closeLightbox()" aria-label="Cerrar galería de imágenes">&times;</button>
+    <div id="myLightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Galería de capturas de Arcanus Online" tabindex="-1">
+        <button type="button" class="close cursor" data-lightbox-close aria-label="Cerrar galería de imágenes">&times;</button>
         <div class="lightbox-content-container">
             <div class="mySlides">
                 <figure>
@@ -653,8 +752,8 @@
                     <figcaption>Comunidad activa - Participa en eventos exclusivos</figcaption>
                 </figure>
             </div>
-            <button class="prev" onclick="plusSlides(-1)" aria-label="Imagen anterior">&#10094;</button>
-            <button class="next" onclick="plusSlides(1)" aria-label="Imagen siguiente">&#10095;</button>
+            <button type="button" class="prev" data-lightbox-step="-1" aria-label="Imagen anterior">&#10094;</button>
+            <button type="button" class="next" data-lightbox-step="1" aria-label="Imagen siguiente">&#10095;</button>
         </div>
     </div>
     <div class="noise-overlay"></div>

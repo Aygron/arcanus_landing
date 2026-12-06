@@ -11,6 +11,8 @@
     <link rel="icon" href="img/arcanus_logo.png" type="image/png">
 </head>
 <body>
+    <!-- BUILD:HEADER -->
+    <a class="skip-link" href="#main-content">Saltar al contenido</a>
     <header>
         <nav class="container top-nav" aria-label="Navegación principal">
             <a href="/" class="logo-wrap" aria-label="Ir al inicio de Arcanus Online">
@@ -22,19 +24,20 @@
                 <li><a href="/#hero">Inicio</a></li>
                 <li><a href="/#about">¿Qué es?</a></li>
                 <li><a href="/#noticias">Noticias</a></li>
-                <li><a href="/#gallery">Contenido</a></li>
+                <li><a href="/#gallery">Galería</a></li>
                 <li><a href="/#faq">FAQ</a></li>
                 <li><a href="/#descarga">Descarga</a></li>
-                <li><a href="colaborar.html" class="active">Colaborar</a></li>
+                <li><a href="colaborar.html" class="active" aria-current="page">Colaborar</a></li>
                 <li><a href="reglamento.html">Reglas</a></li>
                 <li><a href="wiki.html">Wiki</a></li>
                 <li><a href="https://discord.com/invite/DYFFeHKyw7" target="_blank" rel="noopener noreferrer">Discord</a></li>
             </ul>
-            <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-menu"><i class="fas fa-bars"></i></button>
+            <button type="button" class="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-menu"><i class="fas fa-bars" aria-hidden="true"></i></button>
         </nav>
     </header>
+    <!-- /BUILD:HEADER -->
 
-    <main>
+    <main id="main-content">
         <!-- Hero de contribución -->
         <section id="hero" class="contribute-hero">
             <div class="hero-content">
@@ -123,7 +126,7 @@
             </header>
             <div class="faq-container">
                 <div class="faq-item">
-                    <button class="faq-question" onclick="toggleFAQ(this)" aria-expanded="false">
+                    <button type="button" class="faq-question" aria-expanded="false">
                         <span>¿Arcanus Online es pay-to-win?</span>
                         <i class="fas fa-chevron-down"></i>
                     </button>
@@ -132,7 +135,7 @@
                     </div>
                 </div>
                 <div class="faq-item">
-                    <button class="faq-question" onclick="toggleFAQ(this)" aria-expanded="false">
+                    <button type="button" class="faq-question" aria-expanded="false">
                         <span>¿Cuándo se acreditan los Arcanus Coins?</span>
                         <i class="fas fa-chevron-down"></i>
                     </button>
@@ -141,7 +144,7 @@
                     </div>
                 </div>
                 <div class="faq-item">
-                    <button class="faq-question" onclick="toggleFAQ(this)" aria-expanded="false">
+                    <button type="button" class="faq-question" aria-expanded="false">
                         <span>¿Puedo cancelar la suscripción?</span>
                         <i class="fas fa-chevron-down"></i>
                     </button>
@@ -150,7 +153,7 @@
                     </div>
                 </div>
                 <div class="faq-item">
-                    <button class="faq-question" onclick="toggleFAQ(this)" aria-expanded="false">
+                    <button type="button" class="faq-question" aria-expanded="false">
                         <span>¿Qué pasa si los beneficios cambian?</span>
                         <i class="fas fa-chevron-down"></i>
                     </button>
@@ -162,19 +165,20 @@
         </section>
     </main>
 
+    <!-- BUILD:FOOTER -->
     <footer>
         <div class="container">
             <div class="footer-content">
                 <div class="footer-column">
                     <h4>SÍGUENOS</h4>
                     <div class="social-icons">
-                        <a href="https://instagram.com/arcanusonline" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
-                        <a href="https://www.threads.net/@arcanusonline" target="_blank" rel="noopener noreferrer"><i class="fab fa-threads"></i></a>
-                        <a href="https://www.facebook.com/ArcanusOnline/" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a>
-                        <a href="https://x.com/ArcanusOnline_" target="_blank" rel="noopener noreferrer"><i class="fab fa-twitter"></i></a>
-                        <a href="https://www.youtube.com/@ArcanusOnline" target="_blank" rel="noopener noreferrer"><i class="fab fa-youtube"></i></a>
-                        <a href="https://www.twitch.tv/arcanusonline" target="_blank" rel="noopener noreferrer"><i class="fab fa-twitch"></i></a>
-                        <a href="https://discord.com/invite/DYFFeHKyw7" target="_blank" rel="noopener noreferrer"><i class="fab fa-discord"></i></a>
+                        <a href="https://instagram.com/arcanusonline" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Arcanus Online"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                        <a href="https://www.threads.net/@arcanusonline" target="_blank" rel="noopener noreferrer" aria-label="Threads de Arcanus Online"><i class="fab fa-threads" aria-hidden="true"></i></a>
+                        <a href="https://www.facebook.com/ArcanusOnline/" target="_blank" rel="noopener noreferrer" aria-label="Facebook de Arcanus Online"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+                        <a href="https://x.com/ArcanusOnline_" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter) de Arcanus Online"><i class="fab fa-twitter" aria-hidden="true"></i></a>
+                        <a href="https://www.youtube.com/@ArcanusOnline" target="_blank" rel="noopener noreferrer" aria-label="YouTube de Arcanus Online"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+                        <a href="https://www.twitch.tv/arcanusonline" target="_blank" rel="noopener noreferrer" aria-label="Twitch de Arcanus Online"><i class="fab fa-twitch" aria-hidden="true"></i></a>
+                        <a href="https://discord.com/invite/DYFFeHKyw7" target="_blank" rel="noopener noreferrer" aria-label="Discord oficial de Arcanus Online"><i class="fab fa-discord" aria-hidden="true"></i></a>
                     </div>
                 </div>
                 <div class="footer-column">
@@ -185,6 +189,7 @@
                         <li><a href="politica-contribucion.html">Política de Contribuciones</a></li>
                         <li><a href="reglamento.html">Reglas del Juego</a></li>
                         <li><a href="colaborar.html">Colaborar</a></li>
+                        <li><a href="wiki.html">Wiki</a></li>
                         <li><a href="https://discord.com/invite/DYFFeHKyw7" target="_blank" rel="noopener noreferrer">Soporte (Discord)</a></li>
                     </ul>
                 </div>
@@ -198,84 +203,8 @@
             </div>
         </div>
     </footer>
+    <!-- /BUILD:FOOTER -->
     <script src="js/main.js"></script>
-    <script>
-        // Contribute page interactions
-        (function() {
-            const checkbox = document.getElementById('accept-policy');
-            const btn = document.getElementById('contribute-btn');
-            const transferDetails = document.getElementById('transfer-details');
-            const paymentTypeSelector = document.getElementById('payment-type-selector');
-            const paymentTabs = document.querySelectorAll('.payment-tab');
-            const paymentTypes = document.querySelectorAll('input[name="payment-type"]');
-            let selectedMethod = 'mp';
-            let selectedPaymentType = 'unique';
-
-            const paymentLinks = {
-                unique: 'https://link.mercadopago.com.ar/arcanusonline',
-                subscription: 'https://mpago.la/1iBbKyc'
-            };
-
-            function updateAction() {
-                if (!btn) return;
-                const isTransfer = selectedMethod === 'transfer';
-                const isAccepted = checkbox && checkbox.checked;
-                btn.classList.toggle('disabled', !isAccepted);
-                btn.setAttribute('aria-disabled', String(!isAccepted));
-                btn.querySelector('span').textContent = isTransfer
-                    ? 'Mostrar datos de transferencia'
-                    : selectedPaymentType === 'subscription'
-                        ? 'Contribuir con suscripción mensual'
-                        : 'Contribuir con Mercado Pago';
-                if (!isTransfer) {
-                    btn.href = paymentLinks[selectedPaymentType];
-                    btn.target = '_blank';
-                } else {
-                    btn.removeAttribute('href');
-                    btn.removeAttribute('target');
-                }
-                if (paymentTypeSelector) paymentTypeSelector.hidden = isTransfer;
-                if (transferDetails) transferDetails.hidden = !(isTransfer && isAccepted);
-            }
-
-            if (checkbox) checkbox.addEventListener('change', updateAction);
-
-            if (btn) {
-                btn.classList.add('disabled');
-                btn.addEventListener('click', (event) => {
-                    if (!checkbox || !checkbox.checked) {
-                        event.preventDefault();
-                        alert('Debés aceptar la política de contribución para continuar.');
-                        return;
-                    }
-                    if (selectedMethod === 'transfer') {
-                        event.preventDefault();
-                        if (transferDetails) transferDetails.hidden = false;
-                        transferDetails.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                    }
-                });
-            }
-
-            paymentTabs.forEach(tab => {
-                tab.addEventListener('click', () => {
-                    paymentTabs.forEach(item => item.classList.remove('active'));
-                    tab.classList.add('active');
-                    selectedMethod = tab.dataset.method;
-                    updateAction();
-                });
-            });
-
-            paymentTypes.forEach(type => {
-                type.addEventListener('change', () => {
-                    selectedPaymentType = type.value;
-                    document.querySelectorAll('.type-option').forEach(option => option.classList.remove('active'));
-                    type.closest('.type-option').classList.add('active');
-                    updateAction();
-                });
-            });
-
-            updateAction();
-        })();
-    </script>
+    <script src="js/colaborar.js"></script>
 </body>
 </html>
