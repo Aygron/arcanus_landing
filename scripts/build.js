@@ -2,8 +2,10 @@
  * Build script for Arcanus Online Landing Page
  *
  * 1. Injects shared header and footer partials across all root HTML pages.
- * 2. Reads JSON data files in data/ and injects pre-rendered SEO-friendly HTML into index.html.
+ * 2. Reads JSON data files in data/ and injects pre-rendered SEO-friendly HTML into index.html
+ *    and descargar-argentum-online.html.
  * 3. Keeps version metadata synchronized from data/descarga.json.
+ * 4. Generates a clean, valid sitemap.xml without invalid #fragment URLs.
  *
  * Usage: node scripts/build.js
  */
@@ -12,21 +14,41 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
-const INDEX_PATH = path.join(ROOT, 'index.html');
 const DATA_DIR = path.join(ROOT, 'data');
 const PARTIALS_DIR = path.join(ROOT, 'partials');
+const BASE_URL = 'https://arcanusonline.com';
 
 const NEWS_VISIBLE_LIMIT = 3;
 
 const SITE_PAGES = [
     'index.html',
-    'wiki.html',
+    'servidores-argentum-online.html',
+    'descargar-argentum-online.html',
     'colaborar.html',
     'reglamento.html',
     'terminos.html',
     'privacidad.html',
     'politica-contribucion.html',
     'agradecimiento.html',
+];
+
+const SITEMAP_PAGES = [
+    { file: 'index.html', loc: '/', changefreq: 'weekly', priority: '1.0', includeImages: true },
+    { file: 'descargar-argentum-online.html', loc: '/descargar-argentum-online.html', changefreq: 'weekly', priority: '0.9' },
+    { file: 'servidores-argentum-online.html', loc: '/servidores-argentum-online.html', changefreq: 'monthly', priority: '0.9' },
+    { file: 'colaborar.html', loc: '/colaborar.html', changefreq: 'monthly', priority: '0.7' },
+    { file: 'reglamento.html', loc: '/reglamento.html', changefreq: 'monthly', priority: '0.6' },
+    { file: 'terminos.html', loc: '/terminos.html', changefreq: 'yearly', priority: '0.4' },
+    { file: 'privacidad.html', loc: '/privacidad.html', changefreq: 'yearly', priority: '0.4' },
+    { file: 'politica-contribucion.html', loc: '/politica-contribucion.html', changefreq: 'yearly', priority: '0.4' },
+];
+
+const ABOUT_ICONS = [
+    'fas fa-crown',
+    'fas fa-crosshairs',
+    'fas fa-tachometer-alt',
+    'fas fa-users',
+    'fas fa-compass',
 ];
 
 function loadJSON(filename) {
@@ -80,7 +102,6 @@ function renderHeaderForPage(headerTemplate, pageFilename) {
 function injectSharedPartials(html, pageFilename, headerTemplate, footerTemplate) {
     const headerContent = renderHeaderForPage(headerTemplate, pageFilename);
 
-    // Header: replace existing BUILD:HEADER block or raw <header>...</header>
     const builtHeaderRegex = /    <!-- BUILD:HEADER -->[\s\S]*?    <!-- \/BUILD:HEADER -->/;
     const rawHeaderRegex = /(?:[ \t]*<a class="skip-link"[\s\S]*?<\/a>\r?\n)?[ \t]*<header>[\s\S]*?<\/header>/;
     const wrappedHeader = `    <!-- BUILD:HEADER -->\n${headerContent}\n    <!-- /BUILD:HEADER -->`;
@@ -91,7 +112,6 @@ function injectSharedPartials(html, pageFilename, headerTemplate, footerTemplate
         html = html.replace(rawHeaderRegex, wrappedHeader);
     }
 
-    // Footer: replace existing BUILD:FOOTER block or raw <footer>...</footer>
     const builtFooterRegex = /    <!-- BUILD:FOOTER -->[\s\S]*?    <!-- \/BUILD:FOOTER -->/;
     const rawFooterRegex = /[ \t]*<footer>[\s\S]*?<\/footer>/;
     const wrappedFooter = `    <!-- BUILD:FOOTER -->\n${footerTemplate}\n    <!-- /BUILD:FOOTER -->`;
@@ -102,13 +122,12 @@ function injectSharedPartials(html, pageFilename, headerTemplate, footerTemplate
         html = html.replace(rawFooterRegex, wrappedFooter);
     }
 
-    // Ensure <main> has id="main-content" for skip-link target
     html = html.replace(/<main(?![^>]*\bid=)(\s|>)/, '<main id="main-content"$1');
 
     return html;
 }
 
-// --- Section generators for index.html ---
+// --- Section generators ---
 
 function buildHeroCta(descargaData) {
     const version = escapeHtml(getClientVersion(descargaData));
@@ -130,19 +149,30 @@ function buildHeroCta(descargaData) {
 }
 
 function buildAboutSection(data) {
-    const sectionsHTML = data.sections.map(s => `
+    const cardsHTML = data.sections.map((s, idx) => {
+        const icon = ABOUT_ICONS[idx % ABOUT_ICONS.length];
+        const spanClass = idx === data.sections.length - 1 && data.sections.length % 2 === 1 ? ' about-pillar-wide' : '';
+        return `                <article class="about-pillar-card${spanClass}">
+                    <div class="about-pillar-icon" aria-hidden="true"><i class="${icon}"></i></div>
                     <h3>${s.heading}</h3>
-                    <p>${s.content}</p>`).join('\n');
+                    <p>${s.content}</p>
+                </article>`;
+    }).join('\n');
 
-    return `        <!-- 2. ¿QUÉ ES? - Explica el juego -->
+    return `        <!-- 2. ¿QUÉ ES? - Explica el juego en tarjetas escaneables -->
         <section id="about" class="container">
             <header class="section-header">
                 <h2>${data.title}</h2>
                 <p>${data.subtitle}</p>
             </header>
-            <div class="about-content">
-                <article class="about-text">${sectionsHTML}
-                </article>
+            <div class="about-cards-grid">
+${cardsHTML}
+            </div>
+            <div class="about-guide-strip">
+                <p>¿Buscás un <strong>servidor activo de Argentum Online en 2026</strong> sin lag ni Pay-to-Win?</p>
+                <a href="servidores-argentum-online.html" class="about-guide-link">
+                    Conocé qué hace diferente a Arcanus Online <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                </a>
             </div>
         </section>`;
 }
@@ -152,9 +182,11 @@ function buildNoticiasGrid(noticias) {
         const fecha = formatStaticDate(noticia.fecha);
         const hasImage = noticia.imagen && noticia.imagen.trim() !== '';
         const hiddenClass = index >= NEWS_VISIBLE_LIMIT ? ' news-card-hidden' : '';
+        const isBanner = hasImage && noticia.imagen.includes('fondo_banner');
+        const dims = isBanner ? ' width="1568" height="896"' : ' width="400" height="400"';
 
         return `                <article class="news-card${hiddenClass}" data-news-id="${noticia.id}" tabindex="0" role="button" aria-label="Leer noticia: ${escapeHtml(noticia.titulo)}">
-                    ${hasImage ? `<div class="news-card-image"><img src="${escapeHtml(noticia.imagen)}" alt="${escapeHtml(noticia.titulo)}" loading="lazy"></div>` : ''}
+                    ${hasImage ? `<div class="news-card-image"><img src="${escapeHtml(noticia.imagen)}" alt="${escapeHtml(noticia.titulo)}"${dims} loading="lazy" decoding="async"></div>` : ''}
                     <div class="news-card-body">
                         <div class="news-card-top">
                             <span class="news-card-category">${escapeHtml(noticia.categoria)}</span>
@@ -225,17 +257,37 @@ function buildFAQSchema(data) {
 }
 
 function buildDescargaSection(data) {
-    const downloadsHTML = data.downloads.map(dl => `
-                    <a href="${dl.url}"
-                        class="btn btn-large download-btn ${dl.class}" target="_blank" rel="noopener noreferrer"
-                        aria-label="${dl.ariaLabel}">
-                        <i class="${dl.icon}" aria-hidden="true"></i>
+    const [primaryDl, ...mirrorDls] = data.downloads;
+
+    const primaryHTML = primaryDl ? `                <div class="download-primary-wrap">
+                    <span class="download-recommended-tag"><i class="fas fa-star" aria-hidden="true"></i> Recomendado &middot; Descarga directa oficial</span>
+                    <a href="${primaryDl.url}"
+                        class="btn btn-large download-btn download-btn-primary ${primaryDl.class}" target="_blank" rel="noopener noreferrer"
+                        aria-label="${primaryDl.ariaLabel}">
+                        <i class="${primaryDl.icon}" aria-hidden="true"></i>
                         <span class="download-info">
-                            <strong>${dl.label}</strong><br>
-                            <small>${dl.detail}</small>
+                            <strong>${primaryDl.label}</strong><br>
+                            <small>${primaryDl.detail}</small>
                         </span>
                         <i class="fas fa-download" aria-hidden="true"></i>
-                    </a>`).join('\n');
+                    </a>
+                </div>` : '';
+
+    const mirrorsHTML = mirrorDls.length ? `                <div class="download-mirrors-wrap">
+                    <p class="download-mirrors-label">Mirrors alternativos</p>
+                    <div class="download-buttons download-mirrors-grid">
+${mirrorDls.map(dl => `                        <a href="${dl.url}"
+                            class="btn download-btn download-btn-mirror ${dl.class}" target="_blank" rel="noopener noreferrer"
+                            aria-label="${dl.ariaLabel}">
+                            <i class="${dl.icon}" aria-hidden="true"></i>
+                            <span class="download-info">
+                                <strong>${dl.label}</strong><br>
+                                <small>${dl.detail}</small>
+                            </span>
+                            <i class="fas fa-download" aria-hidden="true"></i>
+                        </a>`).join('\n')}
+                    </div>
+                </div>` : '';
 
     const virusTotalHTML = data.virusTotal.map(vt => `
                         <a href="${vt.url}"
@@ -268,8 +320,8 @@ function buildDescargaSection(data) {
                     <span>${data.securityNotice}</span>
                 </div>
 
-                <div class="download-buttons">${downloadsHTML}
-                </div>
+${primaryHTML}
+${mirrorsHTML}
 
                 <div class="security-buttons">
                     <h3><i class="fas fa-shield-virus" aria-hidden="true"></i> Verificación de Seguridad</h3>
@@ -306,6 +358,50 @@ ${reqRecHTML}
         </section>`;
 }
 
+// --- Automated Sitemap Generator (zero #fragment URLs) ---
+
+function buildSitemap(lastmod) {
+    const homeImages = [
+        { loc: `${BASE_URL}/img/og-banner.jpg`, title: 'Arcanus Online - MMORPG Argentino basado en Argentum Online', caption: 'Banner oficial de Arcanus Online, sucesor de Tierras del Sur con motor gráfico renovado a +150 FPS' },
+        { loc: `${BASE_URL}/img/1.webp`, title: 'Combate PvP en Arcanus Online', caption: 'Agite PvP clásico entre jugadores en Arcanus Online' },
+        { loc: `${BASE_URL}/img/2.webp`, title: 'Batalla multitudinaria en Arcanus Online', caption: 'Batallas masivas fluidas estilo Argentum Online y Tierras del Sur' },
+        { loc: `${BASE_URL}/img/3.webp`, title: 'Mazmorras de Arcanus Online', caption: 'Exploración de mazmorras y tesoros en Arcanus Online' },
+        { loc: `${BASE_URL}/img/4.webp`, title: 'Eventos oficiales de la comunidad', caption: 'Staff y comunidad reunidos en eventos de Arcanus Online' },
+        { loc: `${BASE_URL}/img/6.webp`, title: 'Magia y combate clásico en Arcanus Online', caption: 'Hechizos, intervalos clásicos y drop en combate PvP' },
+        { loc: `${BASE_URL}/img/8.webp`, title: 'Mundo abierto de Arcanus Online', caption: 'Exploración de mapas clásicos en Arcanus Online' },
+    ];
+
+    const urlsXml = SITEMAP_PAGES.filter(p => fs.existsSync(path.join(ROOT, p.file))).map(page => {
+        const fullLoc = `${BASE_URL}${page.loc}`;
+        const hreflang = page.loc === '/' || page.loc.includes('argentum-online')
+            ? `\n    <xhtml:link rel="alternate" hreflang="es" href="${fullLoc}"/>\n    <xhtml:link rel="alternate" hreflang="es-AR" href="${fullLoc}"/>`
+            : '';
+        const imagesXml = page.includeImages
+            ? homeImages.map(img => `
+    <image:image>
+      <image:loc>${img.loc}</image:loc>
+      <image:title>${escapeHtml(img.title)}</image:title>
+      <image:caption>${escapeHtml(img.caption)}</image:caption>
+    </image:image>`).join('')
+            : '';
+
+        return `  <url>
+    <loc>${fullLoc}</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>${page.changefreq}</changefreq>
+    <priority>${page.priority}</priority>${hreflang}${imagesXml}
+  </url>`;
+    }).join('\n');
+
+    return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${urlsXml}
+</urlset>
+`;
+}
+
 // --- Replace between markers (idempotent) ---
 
 function replaceSection(html, marker, content, indent) {
@@ -335,7 +431,8 @@ function build() {
     const descarga = loadJSON('descarga.json');
     const noticias = loadJSON('noticias.json');
 
-    // 1. Update shared header/footer partials across all root HTML pages
+    const lastmod = descarga.updatedAt || '2026-10-29';
+
     let updatedPages = 0;
     for (const page of SITE_PAGES) {
         const pagePath = path.join(ROOT, page);
@@ -344,7 +441,6 @@ function build() {
         let html = fs.readFileSync(pagePath, 'utf-8');
         html = injectSharedPartials(html, page, headerTemplate, footerTemplate);
 
-        // 2. Build dynamic data sections on index.html
         if (page === 'index.html') {
             html = replaceSection(html, 'HERO_CTA', buildHeroCta(descarga), '                ');
             html = replaceSection(html, 'ABOUT', buildAboutSection(about), '        ');
@@ -352,19 +448,24 @@ function build() {
             html = replaceSection(html, 'FAQ', buildFAQSection(faq), '        ');
             html = replaceSection(html, 'DESCARGA', buildDescargaSection(descarga), '        ');
             html = replaceSection(html, 'FAQ_SCHEMA', buildFAQSchema(faq), '    ');
+        } else if (page === 'descargar-argentum-online.html') {
+            html = replaceSection(html, 'DESCARGA', buildDescargaSection(descarga), '        ');
         }
 
         fs.writeFileSync(pagePath, html, 'utf-8');
         updatedPages++;
     }
 
+    fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), buildSitemap(lastmod), 'utf-8');
+
     console.log('✅ Build completed successfully!');
     console.log(`   - Pages synced with shared header/footer: ${updatedPages}`);
     console.log(`   - Client version: ${getClientVersion(descarga)}`);
-    console.log(`   - About: ${about.sections.length} sections`);
+    console.log(`   - About: ${about.sections.length} pillar cards`);
     console.log(`   - Noticias: ${noticias.length} items`);
     console.log(`   - FAQ: ${faq.items.length} items`);
     console.log(`   - Downloads: ${descarga.downloads.length} links`);
+    console.log(`   - Sitemap generated: ${SITEMAP_PAGES.length} canonical URLs`);
 }
 
 build();

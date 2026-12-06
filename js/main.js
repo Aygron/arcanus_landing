@@ -3,6 +3,7 @@
     'use strict';
 
     let noticiasData = [];
+    let activeNewsId = null;
     const NEWS_VISIBLE_LIMIT = 3;
 
     function escapeHtml(text) {
@@ -26,7 +27,7 @@
         return date.toLocaleDateString('es-AR', options).toUpperCase();
     }
 
-    // --- Noticias ---
+    // --- Noticias (with shareable #noticia-ID links) ---
 
     function renderNoticias(noticias) {
         const grid = document.getElementById('news-grid');
@@ -36,10 +37,12 @@
             const fecha = formatDate(noticia.fecha);
             const hasImage = noticia.imagen && noticia.imagen.trim() !== '';
             const hiddenClass = index >= NEWS_VISIBLE_LIMIT ? ' news-card-hidden' : '';
+            const isBanner = hasImage && noticia.imagen.includes('fondo_banner');
+            const dims = isBanner ? ' width="1568" height="896"' : ' width="400" height="400"';
 
             return `
                 <article class="news-card${hiddenClass}" data-news-id="${noticia.id}" tabindex="0" role="button" aria-label="Leer noticia: ${escapeHtml(noticia.titulo)}">
-                    ${hasImage ? `<div class="news-card-image"><img src="${escapeHtml(noticia.imagen)}" alt="${escapeHtml(noticia.titulo)}" loading="lazy"></div>` : ''}
+                    ${hasImage ? `<div class="news-card-image"><img src="${escapeHtml(noticia.imagen)}" alt="${escapeHtml(noticia.titulo)}"${dims} loading="lazy" decoding="async"></div>` : ''}
                     <div class="news-card-body">
                         <div class="news-card-top">
                             <span class="news-card-category">${escapeHtml(noticia.categoria)}</span>
@@ -67,6 +70,13 @@
         grid.innerHTML = cards + showMoreBtn;
     }
 
+    function openNewsFromHash() {
+        const match = window.location.hash.match(/^#noticia-(\d+)$/);
+        if (match) {
+            openNewsModal(match[1], false);
+        }
+    }
+
     function loadNoticias() {
         const grid = document.getElementById('news-grid');
         if (!grid) return;
@@ -78,11 +88,11 @@
             })
             .then((data) => {
                 noticiasData = data;
-                // Only re-render if grid wasn't pre-rendered or count changed
                 const preRenderedCount = grid.querySelectorAll('.news-card').length;
                 if (preRenderedCount === 0 || preRenderedCount !== data.length) {
                     renderNoticias(data);
                 }
+                openNewsFromHash();
             })
             .catch((err) => {
                 console.error('Error cargando noticias:', err);
@@ -100,13 +110,14 @@
         if (btn) btn.remove();
     }
 
-    function openNewsModal(id) {
+    function openNewsModal(id, updateHash = true) {
         const numericId = Number(id);
         const noticia = noticiasData.find((n) => Number(n.id) === numericId);
         if (!noticia) return;
 
         const modal = document.getElementById('news-modal');
         if (!modal) return;
+        activeNewsId = numericId;
         const hasImage = noticia.imagen && noticia.imagen.trim() !== '';
 
         document.getElementById('modal-category').textContent = noticia.categoria;
@@ -114,6 +125,12 @@
         document.getElementById('modal-title').textContent = noticia.titulo;
         document.getElementById('modal-body').innerHTML = noticia.contenido;
         document.getElementById('modal-author').textContent = 'por ' + noticia.autor;
+
+        const copyBtn = document.getElementById('news-copy-link');
+        if (copyBtn) {
+            const label = copyBtn.querySelector('span');
+            if (label) label.textContent = 'Copiar enlace';
+        }
 
         const imageWrap = document.getElementById('modal-image-wrap');
         const image = document.getElementById('modal-image');
@@ -129,6 +146,10 @@
         modal.classList.add('active');
         modal.setAttribute('aria-hidden', 'false');
         document.body.style.overflow = 'hidden';
+
+        if (updateHash && window.location.hash !== `#noticia-${numericId}`) {
+            history.replaceState(null, '', `#noticia-${numericId}`);
+        }
     }
 
     function closeNewsModal() {
@@ -137,6 +158,26 @@
         modal.classList.remove('active');
         modal.setAttribute('aria-hidden', 'true');
         document.body.style.overflow = '';
+        activeNewsId = null;
+
+        if (/^#noticia-\d+$/.test(window.location.hash)) {
+            history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+    }
+
+    function copyActiveNewsLink(button) {
+        if (!activeNewsId) return;
+        const shareUrl = `${window.location.origin}${window.location.pathname}#noticia-${activeNewsId}`;
+        const label = button.querySelector('span');
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(shareUrl).then(() => {
+                if (label) label.textContent = '¡Enlace copiado!';
+                setTimeout(() => {
+                    if (label) label.textContent = 'Copiar enlace';
+                }, 2200);
+            }).catch(() => {});
+        }
     }
 
     // --- FAQ Accordion (event delegation + aria-expanded) ---
@@ -211,6 +252,8 @@
         loadNoticias();
         showSlides(slideIndex);
 
+        window.addEventListener('hashchange', openNewsFromHash);
+
         // Delegated click handlers (FAQ, News cards/modal, Lightbox)
         document.addEventListener('click', function (e) {
             const faqBtn = e.target.closest('.faq-question');
@@ -221,6 +264,12 @@
 
             if (e.target.closest('#news-show-more')) {
                 showAllNoticias();
+                return;
+            }
+
+            const copyBtn = e.target.closest('#news-copy-link');
+            if (copyBtn) {
+                copyActiveNewsLink(copyBtn);
                 return;
             }
 
@@ -258,7 +307,7 @@
             }
         });
 
-        // Keyboard support for news cards
+        // Keyboard support for news cards, modals & lightbox
         document.addEventListener('keydown', function (e) {
             if (e.key === 'Enter' || e.key === ' ') {
                 const activeCard = document.activeElement && document.activeElement.closest('[data-news-id]');
