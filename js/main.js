@@ -1,16 +1,15 @@
-// Arcanus Online - Main Client Script (strict CSP compatible, no inline handlers)
+// Arcanus Online - Main Client Script (strict CSP compatible, zero forced reflows)
 (function () {
     'use strict';
 
-    let noticiasData = [];
-    let activeNewsId = null;
-    const NEWS_VISIBLE_LIMIT = 3;
+    // Activate non-blocking external stylesheets (e.g. Font Awesome) immediately
+    document.querySelectorAll('link[data-async-css]').forEach((link) => {
+        link.media = 'all';
+    });
 
-    function escapeHtml(text) {
-        const div = document.createElement('div');
-        div.textContent = text == null ? '' : String(text);
-        return div.innerHTML;
-    }
+    let noticiasData = null;
+    let noticiasPromise = null;
+    let activeNewsId = null;
 
     function formatDate(dateStr) {
         const date = new Date(dateStr + 'T00:00:00');
@@ -27,47 +26,28 @@
         return date.toLocaleDateString('es-AR', options).toUpperCase();
     }
 
-    // --- Noticias (with shareable #noticia-ID links) ---
+    // --- Noticias (lazy-loaded on demand; cards are pre-rendered in HTML for SEO) ---
 
-    function renderNoticias(noticias) {
-        const grid = document.getElementById('news-grid');
-        if (!grid) return;
+    function ensureNoticiasLoaded() {
+        if (noticiasData) return Promise.resolve(noticiasData);
+        if (noticiasPromise) return noticiasPromise;
 
-        const cards = noticias.map((noticia, index) => {
-            const fecha = formatDate(noticia.fecha);
-            const hasImage = noticia.imagen && noticia.imagen.trim() !== '';
-            const hiddenClass = index >= NEWS_VISIBLE_LIMIT ? ' news-card-hidden' : '';
-            const isBanner = hasImage && noticia.imagen.includes('fondo_banner');
-            const dims = isBanner ? ' width="1568" height="896"' : ' width="400" height="400"';
+        noticiasPromise = fetch('data/noticias.json')
+            .then((response) => {
+                if (!response.ok) throw new Error('HTTP ' + response.status);
+                return response.json();
+            })
+            .then((data) => {
+                noticiasData = data;
+                return data;
+            })
+            .catch((err) => {
+                noticiasPromise = null;
+                console.error('Error cargando noticias:', err);
+                return [];
+            });
 
-            return `
-                <article class="news-card${hiddenClass}" data-news-id="${noticia.id}" tabindex="0" role="button" aria-label="Leer noticia: ${escapeHtml(noticia.titulo)}">
-                    ${hasImage ? `<div class="news-card-image"><img src="${escapeHtml(noticia.imagen)}" alt="${escapeHtml(noticia.titulo)}"${dims} loading="lazy" decoding="async"></div>` : ''}
-                    <div class="news-card-body">
-                        <div class="news-card-top">
-                            <span class="news-card-category">${escapeHtml(noticia.categoria)}</span>
-                            <span class="news-card-date">${fecha}</span>
-                        </div>
-                        <h3 class="news-card-title">${escapeHtml(noticia.titulo)}</h3>
-                        <p class="news-card-excerpt">${escapeHtml(noticia.resumen)}</p>
-                        <div class="news-card-footer">
-                            <span class="news-card-author">por ${escapeHtml(noticia.autor)}</span>
-                            <span class="news-card-readmore">Leer más &rarr;</span>
-                        </div>
-                    </div>
-                </article>
-            `;
-        }).join('');
-
-        let showMoreBtn = '';
-        if (noticias.length > NEWS_VISIBLE_LIMIT) {
-            const hiddenCount = noticias.length - NEWS_VISIBLE_LIMIT;
-            showMoreBtn = `<button type="button" class="news-show-more" id="news-show-more">
-                <i class="fas fa-newspaper" aria-hidden="true"></i> Ver noticias anteriores (${hiddenCount} más)
-            </button>`;
-        }
-
-        grid.innerHTML = cards + showMoreBtn;
+        return noticiasPromise;
     }
 
     function openNewsFromHash() {
@@ -75,31 +55,6 @@
         if (match) {
             openNewsModal(match[1], false);
         }
-    }
-
-    function loadNoticias() {
-        const grid = document.getElementById('news-grid');
-        if (!grid) return;
-
-        fetch('data/noticias.json')
-            .then((response) => {
-                if (!response.ok) throw new Error('HTTP ' + response.status);
-                return response.json();
-            })
-            .then((data) => {
-                noticiasData = data;
-                const preRenderedCount = grid.querySelectorAll('.news-card').length;
-                if (preRenderedCount === 0 || preRenderedCount !== data.length) {
-                    renderNoticias(data);
-                }
-                openNewsFromHash();
-            })
-            .catch((err) => {
-                console.error('Error cargando noticias:', err);
-                if (!grid.querySelector('.news-card')) {
-                    grid.innerHTML = '<p style="text-align:center;color:#888;">No se pudieron cargar las noticias.</p>';
-                }
-            });
     }
 
     function showAllNoticias() {
@@ -112,44 +67,46 @@
 
     function openNewsModal(id, updateHash = true) {
         const numericId = Number(id);
-        const noticia = noticiasData.find((n) => Number(n.id) === numericId);
-        if (!noticia) return;
+        ensureNoticiasLoaded().then((list) => {
+            const noticia = list.find((n) => Number(n.id) === numericId);
+            if (!noticia) return;
 
-        const modal = document.getElementById('news-modal');
-        if (!modal) return;
-        activeNewsId = numericId;
-        const hasImage = noticia.imagen && noticia.imagen.trim() !== '';
+            const modal = document.getElementById('news-modal');
+            if (!modal) return;
+            activeNewsId = numericId;
+            const hasImage = noticia.imagen && noticia.imagen.trim() !== '';
 
-        document.getElementById('modal-category').textContent = noticia.categoria;
-        document.getElementById('modal-date').textContent = formatDate(noticia.fecha);
-        document.getElementById('modal-title').textContent = noticia.titulo;
-        document.getElementById('modal-body').innerHTML = noticia.contenido;
-        document.getElementById('modal-author').textContent = 'por ' + noticia.autor;
+            document.getElementById('modal-category').textContent = noticia.categoria;
+            document.getElementById('modal-date').textContent = formatDate(noticia.fecha);
+            document.getElementById('modal-title').textContent = noticia.titulo;
+            document.getElementById('modal-body').innerHTML = noticia.contenido;
+            document.getElementById('modal-author').textContent = 'por ' + noticia.autor;
 
-        const copyBtn = document.getElementById('news-copy-link');
-        if (copyBtn) {
-            const label = copyBtn.querySelector('span');
-            if (label) label.textContent = 'Copiar enlace';
-        }
+            const copyBtn = document.getElementById('news-copy-link');
+            if (copyBtn) {
+                const label = copyBtn.querySelector('span');
+                if (label) label.textContent = 'Copiar enlace';
+            }
 
-        const imageWrap = document.getElementById('modal-image-wrap');
-        const image = document.getElementById('modal-image');
-        if (hasImage) {
-            image.src = noticia.imagen;
-            image.alt = noticia.titulo;
-            imageWrap.classList.remove('hidden');
-        } else {
-            imageWrap.classList.add('hidden');
-            image.src = '';
-        }
+            const imageWrap = document.getElementById('modal-image-wrap');
+            const image = document.getElementById('modal-image');
+            if (hasImage) {
+                image.src = noticia.imagen;
+                image.alt = noticia.titulo;
+                imageWrap.classList.remove('hidden');
+            } else {
+                imageWrap.classList.add('hidden');
+                image.src = '';
+            }
 
-        modal.classList.add('active');
-        modal.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden';
+            modal.classList.add('active');
+            modal.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
 
-        if (updateHash && window.location.hash !== `#noticia-${numericId}`) {
-            history.replaceState(null, '', `#noticia-${numericId}`);
-        }
+            if (updateHash && window.location.hash !== `#noticia-${numericId}`) {
+                history.replaceState(null, '', `#noticia-${numericId}`);
+            }
+        });
     }
 
     function closeNewsModal() {
@@ -200,16 +157,35 @@
         button.setAttribute('aria-expanded', String(isActive));
     }
 
-    // --- Header height CSS var ---
+    // --- Header height CSS var via ResizeObserver (zero forced reflow) ---
 
-    function updateHeaderHeightVar() {
+    function observeHeaderHeight() {
         const header = document.querySelector('header');
         if (!header) return;
-        document.documentElement.style.setProperty('--header-height', header.offsetHeight + 'px');
-    }
 
-    window.addEventListener('load', updateHeaderHeightVar);
-    window.addEventListener('resize', updateHeaderHeightVar);
+        let lastHeight = 0;
+        const applyHeight = (height) => {
+            const rounded = Math.round(height);
+            if (rounded > 0 && rounded !== lastHeight) {
+                lastHeight = rounded;
+                document.documentElement.style.setProperty('--header-height', rounded + 'px');
+            }
+        };
+
+        if (typeof ResizeObserver === 'function') {
+            const ro = new ResizeObserver((entries) => {
+                for (const entry of entries) {
+                    const box = entry.borderBoxSize && entry.borderBoxSize[0];
+                    applyHeight(box ? box.blockSize : entry.contentRect.height);
+                }
+            });
+            ro.observe(header);
+        } else {
+            const measure = () => requestAnimationFrame(() => applyHeight(header.getBoundingClientRect().height));
+            measure();
+            window.addEventListener('resize', measure, { passive: true });
+        }
+    }
 
     // --- Lightbox ---
 
@@ -247,11 +223,13 @@
 
     // --- Bootstrap ---
 
-    document.addEventListener('DOMContentLoaded', function () {
-        updateHeaderHeightVar();
-        loadNoticias();
-        showSlides(slideIndex);
+    function init() {
+        observeHeaderHeight();
 
+        // Only fetch noticias.json on load if deep-linking directly to a news item
+        if (/^#noticia-\d+$/.test(window.location.hash)) {
+            openNewsFromHash();
+        }
         window.addEventListener('hashchange', openNewsFromHash);
 
         // Delegated click handlers (FAQ, News cards/modal, Lightbox)
@@ -273,9 +251,9 @@
                 return;
             }
 
-            const newsCard = e.target.closest('[data-news-id]');
-            if (newsCard) {
-                openNewsModal(newsCard.dataset.newsId);
+            const newsTarget = e.target.closest('[data-news-id]');
+            if (newsTarget) {
+                openNewsModal(newsTarget.dataset.newsId);
                 return;
             }
 
@@ -307,17 +285,8 @@
             }
         });
 
-        // Keyboard support for news cards, modals & lightbox
+        // Keyboard support for modals & lightbox
         document.addEventListener('keydown', function (e) {
-            if (e.key === 'Enter' || e.key === ' ') {
-                const activeCard = document.activeElement && document.activeElement.closest('[data-news-id]');
-                if (activeCard) {
-                    e.preventDefault();
-                    openNewsModal(activeCard.dataset.newsId);
-                    return;
-                }
-            }
-
             const newsModal = document.getElementById('news-modal');
             const lightbox = document.getElementById('myLightbox');
 
@@ -395,5 +364,11 @@
                 }
             });
         }
-    });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
 })();

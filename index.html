@@ -181,16 +181,19 @@
     }
     </script>
 
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.min.css">
     <!-- Preload de recursos críticos -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" href="img/fondo_banner.webp" as="image" type="image/webp">
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lato:wght@400;700&display=swap"
-        rel="stylesheet">
+    <link rel="preload" href="img/fondo_banner.webp" as="image" type="image/webp" fetchpriority="high">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lato:wght@400;700&display=swap" rel="stylesheet" media="print" data-async-css>
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lato:wght@400;700&display=swap" rel="stylesheet"></noscript>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
         integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
+        crossorigin="anonymous" referrerpolicy="no-referrer" media="print" data-async-css>
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+        integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></noscript>
 </head>
 
 <body>
@@ -305,7 +308,7 @@
             </header>
             <div class="news-grid" id="news-grid">
                 <!-- BUILD:NOTICIAS -->
-                <article class="news-card" data-news-id="4" tabindex="0" role="button" aria-label="Leer noticia: ¡Actualización de Balance!">
+                <article class="news-card" data-news-id="4">
                     <div class="news-card-image"><img src="img/6.webp" alt="¡Actualización de Balance!" width="400" height="400" loading="lazy" decoding="async"></div>
                     <div class="news-card-body">
                         <div class="news-card-top">
@@ -316,11 +319,11 @@
                         <p class="news-card-excerpt">Queremos contarles que en los últimos meses hemos trabajado mucho sobre clases, armas, hechizos, resistencia mágica, objetos y bonificadores de raza para seguir mejorando el balance general del juego.</p>
                         <div class="news-card-footer">
                             <span class="news-card-author">por Aygron</span>
-                            <span class="news-card-readmore">Leer más &rarr;</span>
+                            <button type="button" class="news-card-readmore" data-news-id="4" aria-label="Leer noticia: ¡Actualización de Balance!">Leer más &rarr;</button>
                         </div>
                     </div>
                 </article>
-                <article class="news-card" data-news-id="1" tabindex="0" role="button" aria-label="Leer noticia: ¡Bienvenidos a todos los que se suman día a día a nuestra comunidad! ⚔️">
+                <article class="news-card" data-news-id="1">
                     <div class="news-card-image"><img src="img/4.webp" alt="¡Bienvenidos a todos los que se suman día a día a nuestra comunidad! ⚔️" width="400" height="400" loading="lazy" decoding="async"></div>
                     <div class="news-card-body">
                         <div class="news-card-top">
@@ -331,11 +334,11 @@
                         <p class="news-card-excerpt">Las fuerzas oscuras comienzan a despertar. Durante un horario limitado, portales al Inframundo aparecerán en distintos puntos del mundo.</p>
                         <div class="news-card-footer">
                             <span class="news-card-author">por Aygron</span>
-                            <span class="news-card-readmore">Leer más &rarr;</span>
+                            <button type="button" class="news-card-readmore" data-news-id="1" aria-label="Leer noticia: ¡Bienvenidos a todos los que se suman día a día a nuestra comunidad! ⚔️">Leer más &rarr;</button>
                         </div>
                     </div>
                 </article>
-                <article class="news-card" data-news-id="2" tabindex="0" role="button" aria-label="Leer noticia: Convocatoria abierta – Equipo Arcanus Online">
+                <article class="news-card" data-news-id="2">
                     <div class="news-card-image"><img src="img/1.webp" alt="Convocatoria abierta – Equipo Arcanus Online" width="400" height="400" loading="lazy" decoding="async"></div>
                     <div class="news-card-body">
                         <div class="news-card-top">
@@ -346,11 +349,11 @@
                         <p class="news-card-excerpt">¿Querés formar parte del desarrollo de Arcanus Online? Estamos incorporando nuevos colaboradores para distintas áreas del proyecto.</p>
                         <div class="news-card-footer">
                             <span class="news-card-author">por Aygron</span>
-                            <span class="news-card-readmore">Leer más &rarr;</span>
+                            <button type="button" class="news-card-readmore" data-news-id="2" aria-label="Leer noticia: Convocatoria abierta – Equipo Arcanus Online">Leer más &rarr;</button>
                         </div>
                     </div>
                 </article>
-                <article class="news-card news-card-hidden" data-news-id="3" tabindex="0" role="button" aria-label="Leer noticia: Nota del equipo de Arcanus Online">
+                <article class="news-card news-card-hidden" data-news-id="3">
                     <div class="news-card-image"><img src="img/fondo_banner.webp" alt="Nota del equipo de Arcanus Online" width="1568" height="896" loading="lazy" decoding="async"></div>
                     <div class="news-card-body">
                         <div class="news-card-top">
@@ -361,7 +364,7 @@
                         <p class="news-card-excerpt">Queremos contarles algo con total transparencia.</p>
                         <div class="news-card-footer">
                             <span class="news-card-author">por Aygron</span>
-                            <span class="news-card-readmore">Leer más &rarr;</span>
+                            <button type="button" class="news-card-readmore" data-news-id="3" aria-label="Leer noticia: Nota del equipo de Arcanus Online">Leer más &rarr;</button>
                         </div>
                     </div>
                 </article>
@@ -711,7 +714,7 @@
     </footer>
     <!-- /BUILD:FOOTER -->
 
-    <script src="js/main.js"></script>
+    <script src="js/main.js" defer></script>
 
     <!-- The Lightbox -->
     <div id="myLightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Galería de capturas de Arcanus Online" tabindex="-1">

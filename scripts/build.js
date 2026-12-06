@@ -79,6 +79,56 @@ function formatStaticDate(dateStr) {
     return `${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
 }
 
+function minifyCSS(css) {
+    // Preserve strings while stripping comments and collapsing whitespace safely
+    const strings = [];
+    let out = css.replace(/(["'])(?:\\.|(?!\1).)*\1/g, (m) => {
+        strings.push(m);
+        return `__CSS_STR_${strings.length - 1}__`;
+    });
+
+    out = out
+        .replace(/\/\*[\s\S]*?\*\//g, '')
+        .replace(/\s+/g, ' ')
+        .replace(/\s*([{}:;,>~])\s*/g, '$1')
+        .replace(/;}/g, '}')
+        .replace(/@media\s*\(/g, '@media (')
+        .replace(/\band\(/g, 'and (')
+        .replace(/\bor\(/g, 'or (')
+        .replace(/\bnot\(/g, 'not (')
+        .trim();
+
+    return out.replace(/__CSS_STR_(\d+)__/g, (_, i) => strings[Number(i)]);
+}
+
+function optimizeHeadAndScripts(html) {
+    // 1. Point to minified CSS
+    html = html.replace(/href="css\/style\.css"/g, 'href="css/style.min.css"');
+
+    // 2. Ensure local scripts use defer (non-render-blocking)
+    html = html.replace(/<script src="(js\/[^"]+\.js)"><\/script>/g, '<script src="$1" defer></script>');
+
+    // 3. Make Font Awesome non-render-blocking (idempotent, CSP-safe via data-async-css)
+    html = html.replace(
+        /(?<!<noscript>)<link rel="stylesheet" href="(https:\/\/cdnjs\.cloudflare\.com\/ajax\/libs\/font-awesome\/[^"]+)"([^>]*?)\s*\/?>/g,
+        (full, url, rest) => {
+            if (rest.includes('data-async-css')) return full;
+            const cleanRest = rest.replace(/\s*media="[^"]*"/g, '');
+            return `<link rel="stylesheet" href="${url}"${cleanRest} media="print" data-async-css>\n    <noscript><link rel="stylesheet" href="${url}"${cleanRest}></noscript>`;
+        }
+    );
+
+    // 4. Make Google Fonts stylesheet non-render-blocking (idempotent, CSP-safe via data-async-css)
+    html = html.replace(
+        /(?<!<noscript>)<link href="(https:\/\/fonts\.googleapis\.com\/css2\?[^"]+)"\s*rel="stylesheet"\s*\/?>/g,
+        (full, url) => {
+            return `<link href="${url}" rel="stylesheet" media="print" data-async-css>\n    <noscript><link href="${url}" rel="stylesheet"></noscript>`;
+        }
+    );
+
+    return html;
+}
+
 function getClientVersion(descargaData) {
     if (descargaData.version) return descargaData.version;
     const primary = descargaData.downloads && descargaData.downloads[0];
@@ -185,7 +235,7 @@ function buildNoticiasGrid(noticias) {
         const isBanner = hasImage && noticia.imagen.includes('fondo_banner');
         const dims = isBanner ? ' width="1568" height="896"' : ' width="400" height="400"';
 
-        return `                <article class="news-card${hiddenClass}" data-news-id="${noticia.id}" tabindex="0" role="button" aria-label="Leer noticia: ${escapeHtml(noticia.titulo)}">
+        return `                <article class="news-card${hiddenClass}" data-news-id="${noticia.id}">
                     ${hasImage ? `<div class="news-card-image"><img src="${escapeHtml(noticia.imagen)}" alt="${escapeHtml(noticia.titulo)}"${dims} loading="lazy" decoding="async"></div>` : ''}
                     <div class="news-card-body">
                         <div class="news-card-top">
@@ -196,7 +246,7 @@ function buildNoticiasGrid(noticias) {
                         <p class="news-card-excerpt">${escapeHtml(noticia.resumen)}</p>
                         <div class="news-card-footer">
                             <span class="news-card-author">por ${escapeHtml(noticia.autor)}</span>
-                            <span class="news-card-readmore">Leer más &rarr;</span>
+                            <button type="button" class="news-card-readmore" data-news-id="${noticia.id}" aria-label="Leer noticia: ${escapeHtml(noticia.titulo)}">Leer más &rarr;</button>
                         </div>
                     </div>
                 </article>`;
@@ -433,6 +483,13 @@ function build() {
 
     const lastmod = descarga.updatedAt || '2026-10-29';
 
+    // Minify css/style.css -> css/style.min.css
+    const rawCssPath = path.join(ROOT, 'css', 'style.css');
+    const minCssPath = path.join(ROOT, 'css', 'style.min.css');
+    const rawCss = fs.readFileSync(rawCssPath, 'utf-8');
+    const minCss = minifyCSS(rawCss);
+    fs.writeFileSync(minCssPath, minCss, 'utf-8');
+
     let updatedPages = 0;
     for (const page of SITE_PAGES) {
         const pagePath = path.join(ROOT, page);
@@ -440,6 +497,7 @@ function build() {
 
         let html = fs.readFileSync(pagePath, 'utf-8');
         html = injectSharedPartials(html, page, headerTemplate, footerTemplate);
+        html = optimizeHeadAndScripts(html);
 
         if (page === 'index.html') {
             html = replaceSection(html, 'HERO_CTA', buildHeroCta(descarga), '                ');
@@ -459,6 +517,7 @@ function build() {
     fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), buildSitemap(lastmod), 'utf-8');
 
     console.log('✅ Build completed successfully!');
+    console.log(`   - CSS minified: ${(rawCss.length / 1024).toFixed(1)} KB -> ${(minCss.length / 1024).toFixed(1)} KB`);
     console.log(`   - Pages synced with shared header/footer: ${updatedPages}`);
     console.log(`   - Client version: ${getClientVersion(descarga)}`);
     console.log(`   - About: ${about.sections.length} pillar cards`);
