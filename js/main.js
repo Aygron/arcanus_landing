@@ -2,9 +2,11 @@
 (function () {
     'use strict';
 
-    // Activate non-blocking external stylesheets (e.g. Font Awesome) immediately
-    document.querySelectorAll('link[data-async-css]').forEach((link) => {
-        link.media = 'all';
+    // Activate non-blocking external stylesheets (Font Awesome) in next frame to avoid long main-thread task
+    requestAnimationFrame(() => {
+        document.querySelectorAll('link[data-async-css]').forEach((link) => {
+            link.media = 'all';
+        });
     });
 
     let noticiasData = null;

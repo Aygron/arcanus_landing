@@ -1,6 +1,25 @@
 /* =========================================
    VARIABLES Y CONFIGURACIÓN BASE
    ========================================= */
+/* Metric-matched fallback fonts to prevent CLS during webfont swap */
+@font-face {
+    font-family: 'Cinzel Fallback';
+    src: local('Georgia'), local('Times New Roman');
+    size-adjust: 108%;
+    ascent-override: 92%;
+    descent-override: 24%;
+    line-gap-override: 0%;
+}
+
+@font-face {
+    font-family: 'Lato Fallback';
+    src: local('Arial'), local('Segoe UI');
+    size-adjust: 98%;
+    ascent-override: 98%;
+    descent-override: 22%;
+    line-gap-override: 0%;
+}
+
 :root {
     --color-bg-dark: #0b0c10;       /* Fondo profundo */
     --color-bg-panel: #14151a;      /* Paneles/Cajas */
@@ -9,8 +28,8 @@
     --color-text-main: #c0c0c0;     /* Plata (Texto lectura) */
     --color-text-highlight: #ffffff;/* Blanco (Destacados) */
     --color-accent-red: #8a1c1c;    /* Rojo Sangre (Acción) */
-    --font-heading: 'Cinzel', serif; /* Tipografía elegante */
-    --font-body: 'Lato', sans-serif; /* Tipografía cuerpo */
+    --font-heading: 'Cinzel', 'Cinzel Fallback', Georgia, serif; /* Tipografía elegante */
+    --font-body: 'Lato', 'Lato Fallback', Arial, sans-serif; /* Tipografía cuerpo */
 }
 
 /* =========================================
@@ -3803,5 +3822,40 @@ header ul li a.nav-cta-download:hover {
 
     .about-pillar-wide {
         grid-column: auto;
+    }
+}
+
+
+/* =========================================
+   CLS ZERO & MOBILE LCP OPTIMIZATION
+   ========================================= */
+#hero {
+    align-items: flex-start;
+}
+
+.hero-highlights i,
+.hero-cta i,
+.nav-cta-download i,
+.menu-toggle i {
+    display: inline-block;
+    width: 1.15em;
+    min-width: 1.15em;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+    #hero {
+        min-height: auto;
+        padding: 104px 16px 56px;
+        background:
+            linear-gradient(180deg, rgba(44, 31, 63, 0.52) 0%, rgba(95, 55, 82, 0.34) 18%, rgba(14, 14, 17, 0.84) 52%, rgba(6, 6, 8, 0.96) 100%),
+            url('../img/fondo_banner-mobile.webp') no-repeat center top / cover;
+    }
+
+    .hero-content {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        background: rgba(11, 12, 16, 0.94);
     }
 }

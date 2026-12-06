@@ -12,6 +12,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 
 const ROOT = path.resolve(__dirname, '..');
 const DATA_DIR = path.join(ROOT, 'data');
@@ -101,12 +102,22 @@ function minifyCSS(css) {
     return out.replace(/__CSS_STR_(\d+)__/g, (_, i) => strings[Number(i)]);
 }
 
-function optimizeHeadAndScripts(html) {
-    // 1. Point to minified CSS
-    html = html.replace(/href="css\/style\.css"/g, 'href="css/style.min.css"');
+function fileHash(filepath) {
+    return crypto.createHash('sha256').update(fs.readFileSync(filepath)).digest('hex').slice(0, 8);
+}
 
-    // 2. Ensure local scripts use defer (non-render-blocking)
-    html = html.replace(/<script src="(js\/[^"]+\.js)"><\/script>/g, '<script src="$1" defer></script>');
+function optimizeHeadAndScripts(html, hashes) {
+    // 1. Point to minified CSS with content-hash cache busting
+    html = html.replace(
+        /href="css\/style(?:\.min)?\.css(?:\?v=[a-f0-9]+)?"/g,
+        `href="css/style.min.css?v=${hashes.css}"`
+    );
+
+    // 2. Ensure local scripts use defer + content-hash cache busting
+    html = html.replace(
+        /<script src="js\/(main|colaborar)\.js(?:\?v=[a-f0-9]+)?"(?:\s+defer)?><\/script>/g,
+        (_, name) => `<script src="js/${name}.js?v=${hashes[name]}" defer></script>`
+    );
 
     // 3. Make Font Awesome non-render-blocking (idempotent, CSP-safe via data-async-css)
     html = html.replace(
@@ -118,12 +129,10 @@ function optimizeHeadAndScripts(html) {
         }
     );
 
-    // 4. Make Google Fonts stylesheet non-render-blocking (idempotent, CSP-safe via data-async-css)
+    // 4. Keep Google Fonts as a normal preconnected stylesheet (prevents late swap CLS on Hero H1)
     html = html.replace(
-        /(?<!<noscript>)<link href="(https:\/\/fonts\.googleapis\.com\/css2\?[^"]+)"\s*rel="stylesheet"\s*\/?>/g,
-        (full, url) => {
-            return `<link href="${url}" rel="stylesheet" media="print" data-async-css>\n    <noscript><link href="${url}" rel="stylesheet"></noscript>`;
-        }
+        /<link href="(https:\/\/fonts\.googleapis\.com\/css2\?[^"]+)" rel="stylesheet" media="print" data-async-css>\r?\n[ \t]*<noscript><link href="https:\/\/fonts\.googleapis\.com\/css2\?[^"]+" rel="stylesheet"><\/noscript>/g,
+        '<link href="$1" rel="stylesheet">'
     );
 
     return html;
@@ -490,6 +499,12 @@ function build() {
     const minCss = minifyCSS(rawCss);
     fs.writeFileSync(minCssPath, minCss, 'utf-8');
 
+    const hashes = {
+        css: fileHash(minCssPath),
+        main: fileHash(path.join(ROOT, 'js', 'main.js')),
+        colaborar: fileHash(path.join(ROOT, 'js', 'colaborar.js')),
+    };
+
     let updatedPages = 0;
     for (const page of SITE_PAGES) {
         const pagePath = path.join(ROOT, page);
@@ -497,7 +512,7 @@ function build() {
 
         let html = fs.readFileSync(pagePath, 'utf-8');
         html = injectSharedPartials(html, page, headerTemplate, footerTemplate);
-        html = optimizeHeadAndScripts(html);
+        html = optimizeHeadAndScripts(html, hashes);
 
         if (page === 'index.html') {
             html = replaceSection(html, 'HERO_CTA', buildHeroCta(descarga), '                ');
