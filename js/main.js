@@ -16,13 +16,13 @@
     function formatDate(dateStr) {
         const date = new Date(dateStr + 'T00:00:00');
         if (Number.isNaN(date.getTime())) return String(dateStr || '');
-        const now = new Date();
-        const diff = now - date;
-        const hours = Math.floor(diff / (1000 * 60 * 60));
-        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const days = Math.round((today - date) / (1000 * 60 * 60 * 24));
 
-        if (hours >= 0 && hours < 24) return 'hace ' + hours + ' horas';
-        if (days >= 0 && days < 7) return 'hace ' + days + ' días';
+        if (days === 0) return 'hoy';
+        if (days === 1) return 'ayer';
+        if (days > 1 && days < 7) return 'hace ' + days + ' días';
 
         const options = { day: 'numeric', month: 'short', year: 'numeric' };
         return date.toLocaleDateString('es-AR', options).toUpperCase();
@@ -104,6 +104,7 @@
             modal.classList.add('active');
             modal.setAttribute('aria-hidden', 'false');
             document.body.style.overflow = 'hidden';
+            modal.querySelector('.news-modal-close').focus();
 
             if (updateHash && window.location.hash !== `#noticia-${numericId}`) {
                 history.replaceState(null, '', `#noticia-${numericId}`);
@@ -114,10 +115,12 @@
     function closeNewsModal() {
         const modal = document.getElementById('news-modal');
         if (!modal) return;
+        const opener = document.querySelector(`.news-card-readmore[data-news-id="${activeNewsId}"]`);
         modal.classList.remove('active');
         modal.setAttribute('aria-hidden', 'true');
         document.body.style.overflow = '';
         activeNewsId = null;
+        if (opener) opener.focus({ preventScroll: true });
 
         if (/^#noticia-\d+$/.test(window.location.hash)) {
             history.replaceState(null, '', window.location.pathname + window.location.search);
@@ -223,10 +226,62 @@
         document.body.style.overflow = '';
     }
 
+    // --- Estado del servidor de juego ---
+
+    const ESTADO_CADA_MS = 60 * 1000;
+
+    function initEstado() {
+        const el = document.getElementById('estado');
+        if (!el) return;
+
+        function actualizar() {
+            if (document.hidden) return;
+            fetch('/api/estado')
+                .then((res) => (res.ok ? res.json() : Promise.reject(new Error('HTTP ' + res.status))))
+                .then((data) => {
+                    let texto = '';
+                    if (data.estado === 'offline') {
+                        texto = 'Servidor offline';
+                    } else if (data.estado === 'online') {
+                        texto = 'Servidor online';
+                        if (data.jugadores > 0) {
+                            texto += data.jugadores === 1 ? ': 1 jugador conectado' : ': ' + data.jugadores + ' jugadores conectados';
+                        }
+                    }
+                    el.hidden = !texto;
+                    if (el.textContent !== texto) el.textContent = texto;
+                    el.classList.toggle('estado-offline', data.estado === 'offline');
+                })
+                .catch(() => { el.hidden = true; });
+        }
+
+        actualizar();
+        setInterval(actualizar, ESTADO_CADA_MS);
+        document.addEventListener('visibilitychange', actualizar);
+    }
+
+    // --- Buscador de la wiki ---
+
+    function initWikiSearch() {
+        const input = document.getElementById('wiki-buscar');
+        if (!input) return;
+        const normalizar = (t) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        const items = [...document.querySelectorAll('[data-buscar]')].map((el) => ({ el, texto: normalizar(el.dataset.buscar) }));
+
+        input.addEventListener('input', () => {
+            const palabras = normalizar(input.value).split(/\s+/).filter(Boolean);
+            items.forEach(({ el, texto }) => { el.hidden = !palabras.every((p) => texto.includes(p)); });
+            document.querySelectorAll('.wiki-categoria').forEach((c) => { c.hidden = !c.querySelector('li:not([hidden])'); });
+            document.getElementById('wiki-nada').hidden = items.some(({ el }) => !el.hidden);
+        });
+    }
+
     // --- Bootstrap ---
 
     function init() {
         observeHeaderHeight();
+        initEstado();
+        initWikiSearch();
 
         // Only fetch noticias.json on load if deep-linking directly to a news item
         if (/^#noticia-\d+$/.test(window.location.hash)) {

@@ -19,5 +19,3 @@ jobs:
       - name: Archive Reglamento
         run: curl -s "https://web.archive.org/save/https://arcanusonline.com/reglamento.html"
 
-      - name: Archive Wiki
-        run: curl -s "https://web.archive.org/save/https://arcanusonline.com/wiki.html"

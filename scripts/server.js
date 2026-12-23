@@ -2,8 +2,8 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 
-const PORT = 3000;
-const ROOT = path.resolve(__dirname, '..');
+const PORT = Number(process.env.PORT) || 3000;
+const ROOT = path.resolve(__dirname, '..', 'dist');
 
 const MIME_TYPES = {
     '.html': 'text/html',
@@ -24,12 +24,21 @@ const MIME_TYPES = {
     '.txt': 'text/plain',
 };
 
-const server = http.createServer((req, res) => {
+const server = http.createServer(async (req, res) => {
+    // En producción lo resuelve worker/index.mjs con este mismo módulo
+    if (req.url.split('?')[0] === '/api/estado') {
+        const { leerEstado } = await import('../worker/estado.mjs');
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify(await leerEstado()));
+        return;
+    }
+
     let filePath = path.join(ROOT, req.url === '/' ? 'index.html' : req.url.split('?')[0]);
 
     if (!fs.existsSync(filePath)) {
-        res.writeHead(404, { 'Content-Type': 'text/plain' });
-        res.end('404 Not Found');
+        // Igual que en producción: las rutas inexistentes muestran 404.html
+        res.writeHead(404, { 'Content-Type': 'text/html' });
+        res.end(fs.readFileSync(path.join(ROOT, '404.html')));
         return;
     }
 

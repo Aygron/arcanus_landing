@@ -19,9 +19,12 @@ arcanus_landing/
 ├── privacidad.html                   # Política de privacidad
 ├── politica-contribucion.html        # Política de contribuciones
 ├── agradecimiento.html               # Página post-donación (noindex)
+├── arrepentimiento.html              # Botón de arrepentimiento
+├── 404.html                          # Página de error
 │
 ├── partials/                         # Componentes compartidos inyectados en todas las páginas
-│   ├── header.html                   # Skip-link + navbar optimizada (con Wiki "Pronto" para wiki.arcanusonline.com)
+│   ├── header.html                   # Skip-link + navbar optimizada
+│   ├── sidebar.html                  # Menú lateral de la portada
 │   └── footer.html                   # Footer unificado con enlaces SEO y legales
 │
 ├── css/style.css                     # Estilos globales del sitio
@@ -33,20 +36,26 @@ arcanus_landing/
 │   ├── about.json                    # Tarjetas de "¿Qué es Arcanus Online?"
 │   ├── descarga.json                 # Versión del cliente + mirrors + requisitos + VirusTotal
 │   ├── faq.json                      # Preguntas frecuentes (+ Schema.org FAQPage)
-│   └── noticias.json                 # Noticias (pre-renderizadas para SEO + modal compartible)
+│   ├── noticias.json                 # Noticias (las escribe el backoffice)
+│   └── wiki.json                     # Wiki: genera /wiki/ y una página por artículo (la escribe el backoffice)
 │
 ├── img/                              # Imágenes optimizadas (.webp, og-banner.jpg 1200×630, favicon.png 64×64)
 ├── scripts/
 │   ├── build.js                      # Inyecta partials/JSON en HTML y genera sitemap.xml limpio
 │   └── server.js                     # Servidor HTTP estático para vista previa local
 │
-├── admin/                            # Panel de administración local (ignorado en git)
+├── worker/                           # Cloudflare: portada, 404 y /api/estado (servidor online y jugadores)
+├── wrangler.jsonc / _headers         # Configuración y encabezados de seguridad en Cloudflare
+├── docs/AVANCE.md                    # Cómo vamos: qué está hecho y qué sigue
+├── docs/HOSTING.md                   # Cómo se publica y cómo pasar de Netlify a Cloudflare
+├── dist/                             # La web lista para publicar (generada por build.js, no va a git)
+├── admin/                            # Panel viejo, reemplazado por el backoffice (ignorado en git)
 ├── netlify.toml                      # Headers de seguridad HTTP (CSP sin 'unsafe-inline' en scripts)
 ├── sitemap.xml / robots.txt          # SEO (sitemap generado automáticamente por build.js)
 └── package.json
 ```
 
-> **Nota sobre la Wiki:** la Wiki oficial vivirá en un proyecto/subdominio separado (`wiki.arcanusonline.com`), por lo que la navegación muestra un indicador de *"Próximamente"*.
+> Las noticias y la wiki se administran desde el backoffice (proyecto `ArcanusTDS_Backoffice`), que guarda los cambios en `data/`. Publicación y dominio: [docs/HOSTING.md](docs/HOSTING.md).
 
 ## 🚀 Desarrollo local
 
@@ -66,9 +75,9 @@ En Windows, `serve.bat` ejecuta ambos pasos y abre el navegador automáticamente
 
 | Qué querés cambiar | Archivo a editar | ¿Requiere `npm run build`? |
 |---|---|---|
-| Navegación del header o footer | `partials/header.html` / `partials/footer.html` | Sí (actualiza las 9 páginas) |
+| Navegación del header o footer | `partials/header.html` / `partials/footer.html` | Sí (actualiza las 11 páginas) |
 | Versión, mirrors, VirusTotal o requisitos | `data/descarga.json` | Sí (actualiza home + guía de descarga) |
 | Tarjetas de "¿Qué es Arcanus?" | `data/about.json` | Sí |
 | Preguntas frecuentes (FAQ + JSON-LD) | `data/faq.json` | Sí |
-| Noticias | `data/noticias.json` | Sí (pre-render SEO) |
-| Estilos visuales | `css/style.css` | No |
+| Noticias y wiki | Backoffice | No: se publica solo |
+| Estilos visuales | `css/style.css` | Sí |

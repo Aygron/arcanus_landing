@@ -1,0 +1,14 @@
+{
+  // Hosting de la web en Cloudflare. Paso a paso en docs/HOSTING.md
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "arcanus-web",
+  "main": "worker/index.mjs",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // Conserva las direcciones actuales terminadas en .html (las que ya conoce Google)
+    "html_handling": "none",
+    "not_found_handling": "404-page"
+  }
+}

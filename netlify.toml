@@ -1,3 +1,8 @@
+# Mientras la web siga en Netlify. Al pasar a Cloudflare (docs/HOSTING.md) este archivo se borra.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
 [[headers]]
   for = "/*"
   [headers.values]
