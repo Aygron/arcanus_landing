@@ -4,6 +4,8 @@
   "name": "arcanus-web",
   "main": "worker/index.mjs",
   "compatibility_date": "2025-09-01",
+  // Sin esto, Cloudflare les da 404 a los navegadores en / y /wiki/ sin consultar al worker
+  "compatibility_flags": ["assets_navigation_has_no_effect"],
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
