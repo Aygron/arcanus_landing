@@ -6,6 +6,7 @@
  *    and descargar-argentum-online.html.
  * 3. Keeps version metadata synchronized from data/descarga.json.
  * 4. Generates a clean, valid sitemap.xml without invalid #fragment URLs.
+ * 5. Writes the publishable site to dist/, including the wiki pages (data/wiki.json).
  *
  * Usage: node scripts/build.js
  */
@@ -17,6 +18,10 @@ const crypto = require('crypto');
 const ROOT = path.resolve(__dirname, '..');
 const DATA_DIR = path.join(ROOT, 'data');
 const PARTIALS_DIR = path.join(ROOT, 'partials');
+const DIST_DIR = path.join(ROOT, 'dist');
+// Lo único que se publica: scripts, partials, docs y README quedan afuera
+const PUBLIC_DIRS = ['css', 'js', 'img', 'data'];
+const PUBLIC_FILES = ['robots.txt', 'sitemap.xml', '_headers'];
 const BASE_URL = 'https://arcanusonline.com';
 
 const NEWS_VISIBLE_LIMIT = 3;
@@ -31,6 +36,8 @@ const SITE_PAGES = [
     'privacidad.html',
     'politica-contribucion.html',
     'agradecimiento.html',
+    'arrepentimiento.html',
+    '404.html',
 ];
 
 const SITEMAP_PAGES = [
@@ -42,6 +49,7 @@ const SITEMAP_PAGES = [
     { file: 'terminos.html', loc: '/terminos.html', changefreq: 'yearly', priority: '0.4' },
     { file: 'privacidad.html', loc: '/privacidad.html', changefreq: 'yearly', priority: '0.4' },
     { file: 'politica-contribucion.html', loc: '/politica-contribucion.html', changefreq: 'yearly', priority: '0.4' },
+    { file: 'arrepentimiento.html', loc: '/arrepentimiento.html', changefreq: 'yearly', priority: '0.3' },
 ];
 
 const ABOUT_ICONS = [
@@ -91,12 +99,14 @@ function minifyCSS(css) {
     out = out
         .replace(/\/\*[\s\S]*?\*\//g, '')
         .replace(/\s+/g, ' ')
-        .replace(/\s*([{}:;,>~])\s*/g, '$1')
+        .replace(/\s*([{};,>~])\s*/g, '$1')
+        // El espacio previo a ':' se conserva: '.a :is(b)' no es lo mismo que '.a:is(b)'
+        .replace(/:\s+/g, ':')
         .replace(/;}/g, '}')
         .replace(/@media\s*\(/g, '@media (')
         .replace(/\band\(/g, 'and (')
         .replace(/\bor\(/g, 'or (')
-        .replace(/\bnot\(/g, 'not (')
+        .replace(/(?<!:)\bnot\(/g, 'not (')
         .trim();
 
     return out.replace(/__CSS_STR_(\d+)__/g, (_, i) => strings[Number(i)]);
@@ -109,14 +119,14 @@ function fileHash(filepath) {
 function optimizeHeadAndScripts(html, hashes) {
     // 1. Point to minified CSS with content-hash cache busting
     html = html.replace(
-        /href="css\/style(?:\.min)?\.css(?:\?v=[a-f0-9]+)?"/g,
-        `href="css/style.min.css?v=${hashes.css}"`
+        /href="(\/?)css\/style(?:\.min)?\.css(?:\?v=[a-f0-9]+)?"/g,
+        `href="$1css/style.min.css?v=${hashes.css}"`
     );
 
     // 2. Ensure local scripts use defer + content-hash cache busting
     html = html.replace(
-        /<script src="js\/(main|colaborar)\.js(?:\?v=[a-f0-9]+)?"(?:\s+defer)?><\/script>/g,
-        (_, name) => `<script src="js/${name}.js?v=${hashes[name]}" defer></script>`
+        /<script src="(\/?)js\/(main|colaborar)\.js(?:\?v=[a-f0-9]+)?"(?:\s+defer)?><\/script>/g,
+        (_, slash, name) => `<script src="${slash}js/${name}.js?v=${hashes[name]}" defer></script>`
     );
 
     // 3. Make Font Awesome non-render-blocking (idempotent, CSP-safe via data-async-css)
@@ -151,7 +161,7 @@ function renderHeaderForPage(headerTemplate, pageFilename) {
     if (pageFilename === 'index.html') {
         return headerTemplate;
     }
-    const targetHref = `href="${pageFilename}"`;
+    const targetHref = `href="/${pageFilename}"`;
     return headerTemplate.replace(
         targetHref,
         `${targetHref} class="active" aria-current="page"`
@@ -166,9 +176,9 @@ function injectSharedPartials(html, pageFilename, headerTemplate, footerTemplate
     const wrappedHeader = `    <!-- BUILD:HEADER -->\n${headerContent}\n    <!-- /BUILD:HEADER -->`;
 
     if (builtHeaderRegex.test(html)) {
-        html = html.replace(builtHeaderRegex, wrappedHeader);
+        html = html.replace(builtHeaderRegex, () => wrappedHeader);
     } else if (rawHeaderRegex.test(html)) {
-        html = html.replace(rawHeaderRegex, wrappedHeader);
+        html = html.replace(rawHeaderRegex, () => wrappedHeader);
     }
 
     const builtFooterRegex = /    <!-- BUILD:FOOTER -->[\s\S]*?    <!-- \/BUILD:FOOTER -->/;
@@ -176,9 +186,9 @@ function injectSharedPartials(html, pageFilename, headerTemplate, footerTemplate
     const wrappedFooter = `    <!-- BUILD:FOOTER -->\n${footerTemplate}\n    <!-- /BUILD:FOOTER -->`;
 
     if (builtFooterRegex.test(html)) {
-        html = html.replace(builtFooterRegex, wrappedFooter);
+        html = html.replace(builtFooterRegex, () => wrappedFooter);
     } else if (rawFooterRegex.test(html)) {
-        html = html.replace(rawFooterRegex, wrappedFooter);
+        html = html.replace(rawFooterRegex, () => wrappedFooter);
     }
 
     html = html.replace(/<main(?![^>]*\bid=)(\s|>)/, '<main id="main-content"$1');
@@ -417,9 +427,93 @@ ${reqRecHTML}
         </section>`;
 }
 
+// --- Wiki ---
+
+function wikiEntries(wiki) {
+    return wiki.categories.flatMap(c => c.entries.map(e => ({ ...e, category: c })));
+}
+
+function plainText(html, max) {
+    const text = String(html).replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+    if (text.length <= max) return text;
+    return `${text.slice(0, max).replace(/\s+\S*$/, '')}…`;
+}
+
+function buildWikiPage(wiki, entry, hashes, headerTemplate, footerTemplate) {
+    const title = entry ? entry.title : wiki.title;
+    const description = entry ? plainText(entry.content, 155) : wiki.subtitle;
+    const url = `${BASE_URL}/wiki/${entry ? `${entry.slug}.html` : ''}`;
+
+    const menu = wiki.categories.map(c => `                <h2>${escapeHtml(c.title)}</h2>
+                <ul class="side-menu">
+${c.entries.map(e => `                    <li><a href="/wiki/${e.slug}.html"${entry && e.slug === entry.slug ? ' aria-current="page"' : ''}>${escapeHtml(e.title)}</a></li>`).join('\n')}
+                </ul>`).join('\n');
+
+    const body = entry
+        ? `            <p class="wiki-ruta"><a href="/wiki/">Wiki</a> / ${escapeHtml(entry.category.title)}</p>
+            <h1>${escapeHtml(entry.title)}</h1>
+            <div class="wiki-texto">
+${entry.content}
+            </div>`
+        : `            <h1>${escapeHtml(wiki.title)}</h1>
+            <p>${escapeHtml(wiki.subtitle)}</p>
+            <label class="wiki-buscar">Buscar en la wiki
+                <input type="search" id="wiki-buscar" autocomplete="off">
+            </label>
+${wiki.categories.map(c => `            <section class="wiki-categoria">
+                <h2>${escapeHtml(c.title)}</h2>
+                <ul>
+${c.entries.map(e => `                    <li data-buscar="${escapeHtml(`${e.title} ${plainText(e.content, 4000)}`)}"><a href="/wiki/${e.slug}.html">${escapeHtml(e.title)}</a><br>${escapeHtml(plainText(e.content, 120))}</li>`).join('\n')}
+                </ul>
+            </section>`).join('\n')}
+            <p id="wiki-nada" role="status" hidden>No encontramos nada con esas palabras.</p>`;
+
+    const html = `<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>${escapeHtml(entry ? `${title} | Wiki de Arcanus Online` : title)}</title>
+    <meta name="description" content="${escapeHtml(description)}">
+    <link rel="canonical" href="${url}">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="${url}">
+    <meta property="og:title" content="${escapeHtml(title)}">
+    <meta property="og:description" content="${escapeHtml(description)}">
+    <meta property="og:image" content="${BASE_URL}/img/og-banner.jpg">
+    <link rel="icon" type="image/png" href="/img/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+{{FUENTES}}
+    <link rel="stylesheet" href="/css/style.min.css">
+    <script src="/js/main.js"></script>
+</head>
+<body>
+    <!-- BUILD:HEADER -->
+    <!-- /BUILD:HEADER -->
+
+    <main class="portal container wiki">
+        <article class="legal-content">
+${body}
+        </article>
+        <aside class="side" aria-label="Temas de la wiki">
+            <nav class="side-panel" aria-label="Temas de la wiki">
+${menu}
+            </nav>
+        </aside>
+    </main>
+
+    <!-- BUILD:FOOTER -->
+    <!-- /BUILD:FOOTER -->
+</body>
+</html>
+`;
+    return optimizeHeadAndScripts(injectSharedPartials(html, 'wiki/', headerTemplate, footerTemplate), hashes);
+}
+
 // --- Automated Sitemap Generator (zero #fragment URLs) ---
 
-function buildSitemap(lastmod) {
+function buildSitemap(lastmod, wikiPages) {
     const homeImages = [
         { loc: `${BASE_URL}/img/og-banner.jpg`, title: 'Arcanus Online - MMORPG Argentino basado en Argentum Online', caption: 'Banner oficial de Arcanus Online, sucesor de Tierras del Sur con motor gráfico renovado a +150 FPS' },
         { loc: `${BASE_URL}/img/1.webp`, title: 'Combate PvP en Arcanus Online', caption: 'Agite PvP clásico entre jugadores en Arcanus Online' },
@@ -430,7 +524,8 @@ function buildSitemap(lastmod) {
         { loc: `${BASE_URL}/img/8.webp`, title: 'Mundo abierto de Arcanus Online', caption: 'Exploración de mapas clásicos en Arcanus Online' },
     ];
 
-    const urlsXml = SITEMAP_PAGES.filter(p => fs.existsSync(path.join(ROOT, p.file))).map(page => {
+    const pages = [...SITEMAP_PAGES.filter(p => fs.existsSync(path.join(ROOT, p.file))), ...wikiPages];
+    const urlsXml = pages.map(page => {
         const fullLoc = `${BASE_URL}${page.loc}`;
         const hreflang = page.loc === '/' || page.loc.includes('argentum-online')
             ? `\n    <xhtml:link rel="alternate" hreflang="es" href="${fullLoc}"/>\n    <xhtml:link rel="alternate" hreflang="es-AR" href="${fullLoc}"/>`
@@ -473,9 +568,10 @@ function replaceSection(html, marker, content, indent) {
     );
 
     if (builtRegex.test(html)) {
-        return html.replace(builtRegex, `${startTag}\n${content}\n${endTag}`);
+        // Con función: un "$" en una noticia no se interpreta como comodín
+        return html.replace(builtRegex, () => `${startTag}\n${content}\n${endTag}`);
     }
-    return html.replace(startTag, `${startTag}\n${content}\n${endTag}`);
+    return html.replace(startTag, () => `${startTag}\n${content}\n${endTag}`);
 }
 
 // --- Main build ---
@@ -485,10 +581,14 @@ function build() {
 
     const headerTemplate = loadPartial('header.html');
     const footerTemplate = loadPartial('footer.html');
+    const sidebarTemplate = loadPartial('sidebar.html');
     const about = loadJSON('about.json');
     const faq = loadJSON('faq.json');
     const descarga = loadJSON('descarga.json');
     const noticias = loadJSON('noticias.json');
+
+    const wiki = loadJSON('wiki.json');
+    const articulos = wikiEntries(wiki);
 
     const lastmod = descarga.updatedAt || '2026-10-29';
 
@@ -516,6 +616,7 @@ function build() {
 
         if (page === 'index.html') {
             html = replaceSection(html, 'HERO_CTA', buildHeroCta(descarga), '                ');
+            html = replaceSection(html, 'SIDEBAR', sidebarTemplate.replace('{{VERSION}}', escapeHtml(getClientVersion(descarga))), '        ');
             html = replaceSection(html, 'ABOUT', buildAboutSection(about), '        ');
             html = replaceSection(html, 'NOTICIAS', buildNoticiasGrid(noticias), '                ');
             html = replaceSection(html, 'FAQ', buildFAQSection(faq), '        ');
@@ -529,7 +630,24 @@ function build() {
         updatedPages++;
     }
 
-    fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), buildSitemap(lastmod), 'utf-8');
+    const wikiPages = [null, ...articulos].map(e => ({ loc: `/wiki/${e ? `${e.slug}.html` : ''}`, changefreq: 'monthly', priority: e ? '0.6' : '0.7' }));
+    fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), buildSitemap(lastmod, wikiPages), 'utf-8');
+
+    // dist/: la web lista para publicar
+    // Se vacía sin borrar la carpeta: la vista previa puede tenerla abierta
+    fs.mkdirSync(DIST_DIR, { recursive: true });
+    for (const name of fs.readdirSync(DIST_DIR)) fs.rmSync(path.join(DIST_DIR, name), { recursive: true, force: true });
+    fs.mkdirSync(path.join(DIST_DIR, 'wiki'));
+    for (const dir of PUBLIC_DIRS) fs.cpSync(path.join(ROOT, dir), path.join(DIST_DIR, dir), { recursive: true });
+    for (const file of [...SITE_PAGES, ...PUBLIC_FILES]) fs.copyFileSync(path.join(ROOT, file), path.join(DIST_DIR, file));
+
+    const indexHtml = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf-8');
+    const externalCss = indexHtml.match(/(?:<noscript>)?<link[^>]*(?:fonts\.googleapis\.com\/css2|font-awesome)[^>]*>(?:<\/noscript>)?/g).join('\n');
+    for (const entry of [null, ...articulos]) {
+        if (entry && !/^[a-z0-9-]+$/.test(entry.slug)) throw new Error(`Dirección de wiki inválida: ${entry.slug}`);
+        const html = buildWikiPage(wiki, entry, hashes, headerTemplate, footerTemplate).replace('{{FUENTES}}', () => externalCss);
+        fs.writeFileSync(path.join(DIST_DIR, 'wiki', `${entry ? entry.slug : 'index'}.html`), html, 'utf-8');
+    }
 
     console.log('✅ Build completed successfully!');
     console.log(`   - CSS minified: ${(rawCss.length / 1024).toFixed(1)} KB -> ${(minCss.length / 1024).toFixed(1)} KB`);
@@ -537,9 +655,10 @@ function build() {
     console.log(`   - Client version: ${getClientVersion(descarga)}`);
     console.log(`   - About: ${about.sections.length} pillar cards`);
     console.log(`   - Noticias: ${noticias.length} items`);
+    console.log(`   - Wiki: ${articulos.length} articles`);
     console.log(`   - FAQ: ${faq.items.length} items`);
     console.log(`   - Downloads: ${descarga.downloads.length} links`);
-    console.log(`   - Sitemap generated: ${SITEMAP_PAGES.length} canonical URLs`);
+    console.log(`   - Sitemap generated: ${SITEMAP_PAGES.length + wikiPages.length} canonical URLs`);
 }
 
 build();

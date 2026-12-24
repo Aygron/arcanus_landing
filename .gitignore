@@ -18,3 +18,7 @@ npm-debug.log*
 
 # Panel de administración (solo uso local, no se sube al deploy)
 admin/
+
+# Se generan solos
+dist/
+.wrangler/
