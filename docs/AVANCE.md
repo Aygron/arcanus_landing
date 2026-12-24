@@ -7,16 +7,15 @@ Este repositorio es público: no anotar claves, nombres de GM ni datos de la VPS
 
 ## Dónde quedamos
 
-La web nueva está en `main` y el dominio ya apunta a Cloudflare. Falta confirmar que Cloudflare publique solo
-cada cambio de `main` y que `www` redirija. El backoffice está hecho y probado en la PC, sin instalar.
+La web nueva está publicada en Cloudflare: cada cambio en `main` sale solo. El backoffice está hecho y probado en la PC, sin instalar.
 
 ## Próximos pasos
 
 - [x] Unir la web nueva a `main`
 - [x] Pasar el dominio a Cloudflare: [HOSTING.md](HOSTING.md)
-- [ ] Confirmar la publicación automática desde `main` y la redirección de `www`
-- [ ] Cerrar Netlify después de una semana sin problemas
-- [ ] Guardar el backoffice en un repositorio **privado**: hoy está solo en la PC
+- [x] Confirmar la publicación automática desde `main` y la redirección de `www`
+- [ ] Cerrar Netlify desde el 30 de diciembre, si la web siguió bien
+- [x] Guardar el backoffice en un repositorio **privado**
 - [ ] Instalar el backoffice, después de cerrar la prueba del login (26 y 27 de diciembre):
       `PUESTA-EN-MARCHA.md` del proyecto `ArcanusTDS_Backoffice`
 - [ ] Publicar la primera noticia y confirmar que salga en la web y en Discord
@@ -30,7 +29,7 @@ cada cambio de `main` y que `www` redirija. El backoffice está hecho y probado 
 - [x] Wiki recuperada, con una página por artículo
 - [x] Estado del servidor y jugadores conectados (sin el número cuando no hay nadie)
 - [x] Página de error 404 y botón de arrepentimiento
-- [x] Preparada para Cloudflare. Sigue funcionando en Netlify, pero ahí no se ve el estado del servidor
+- [x] Publicada en Cloudflare, con `www` redirigido
 
 ### Backoffice (proyecto aparte, sin instalar)
 
@@ -41,7 +40,7 @@ cada cambio de `main` y que `www` redirija. El backoffice está hecho y probado 
 - [x] Registro de actividad
 - [x] SuperAdmin > Accesos: qué sección ve cada GM
 
-Se probó con copias y simuladores. Falta probarlo con GitHub, Discord y Cloudflare reales.
+Se probó con copias y simuladores. Falta probarlo con GitHub y Discord reales.
 
 ## Ideas para más adelante
 
