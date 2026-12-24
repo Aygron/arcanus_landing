@@ -20,6 +20,9 @@ se ve es el estado del servidor.
 ## 2. Crear el proyecto
 
 1. Cloudflare > **Workers & Pages** > **Create application** > **GitHub** > autorizá solo el repositorio `arcanus_landing`.
+   Tiene que quedar conectado a **`Aygron/arcanus_landing`**. No uses la opción de clonar desde una dirección:
+   crea una copia del repositorio, y los cambios que se suben acá no llegan a la web.
+   Se revisa en `arcanus-web` > **Settings** > **Build**.
 2. Completá:
    - Nombre: `arcanus-web` (tiene que ser exactamente ese)
    - Build command: `npm run build`
