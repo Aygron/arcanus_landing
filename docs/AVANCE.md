@@ -3,16 +3,19 @@
 Registro del trabajo en la web y el backoffice. Empezá por acá para retomar.
 Este repositorio es público: no anotar claves, nombres de GM ni datos de la VPS.
 
-**Última actualización:** 22 de diciembre de 2026
+**Última actualización:** 23 de diciembre de 2026
 
 ## Dónde quedamos
 
-La web nueva está en el PR de la rama `arreglos-web`. El backoffice está hecho y probado en la PC, sin instalar.
+La web nueva está en `main` y el dominio ya apunta a Cloudflare. Falta confirmar que Cloudflare publique solo
+cada cambio de `main` y que `www` redirija. El backoffice está hecho y probado en la PC, sin instalar.
 
 ## Próximos pasos
 
-- [ ] Revisar el PR y unirlo a `main` (al unirlo, Netlify publica la web nueva)
-- [ ] Pasar la web a Cloudflare: [HOSTING.md](HOSTING.md)
+- [x] Unir la web nueva a `main`
+- [x] Pasar el dominio a Cloudflare: [HOSTING.md](HOSTING.md)
+- [ ] Confirmar la publicación automática desde `main` y la redirección de `www`
+- [ ] Cerrar Netlify después de una semana sin problemas
 - [ ] Guardar el backoffice en un repositorio **privado**: hoy está solo en la PC
 - [ ] Instalar el backoffice, después de cerrar la prueba del login (26 y 27 de diciembre):
       `PUESTA-EN-MARCHA.md` del proyecto `ArcanusTDS_Backoffice`
@@ -20,7 +23,7 @@ La web nueva está en el PR de la rama `arreglos-web`. El backoffice está hecho
 
 ## Hecho
 
-### Web (en el PR)
+### Web
 
 - [x] Rediseño estilo MMORPG clásico, para PC y celular
 - [x] Noticias corregidas
