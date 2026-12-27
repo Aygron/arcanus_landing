@@ -4,7 +4,6 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://arcanusonline.com/</loc>
-    <lastmod>2026-10-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://arcanusonline.com/"/>
@@ -47,7 +46,6 @@
   </url>
   <url>
     <loc>https://arcanusonline.com/descargar-argentum-online.html</loc>
-    <lastmod>2026-10-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://arcanusonline.com/descargar-argentum-online.html"/>
@@ -55,7 +53,6 @@
   </url>
   <url>
     <loc>https://arcanusonline.com/servidores-argentum-online.html</loc>
-    <lastmod>2026-10-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://arcanusonline.com/servidores-argentum-online.html"/>
@@ -63,85 +60,71 @@
   </url>
   <url>
     <loc>https://arcanusonline.com/colaborar.html</loc>
-    <lastmod>2026-10-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://arcanusonline.com/reglamento.html</loc>
-    <lastmod>2026-10-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://arcanusonline.com/terminos.html</loc>
-    <lastmod>2026-10-29</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://arcanusonline.com/privacidad.html</loc>
-    <lastmod>2026-10-29</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://arcanusonline.com/politica-contribucion.html</loc>
-    <lastmod>2026-10-29</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://arcanusonline.com/arrepentimiento.html</loc>
-    <lastmod>2026-10-29</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://arcanusonline.com/wiki/</loc>
-    <lastmod>2026-10-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://arcanusonline.com/wiki/bienvenidos.html</loc>
-    <lastmod>2026-10-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://arcanusonline.com/wiki/como-empezar.html</loc>
-    <lastmod>2026-10-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://arcanusonline.com/wiki/sistema-de-combate.html</loc>
-    <lastmod>2026-10-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://arcanusonline.com/wiki/reset-de-personaje.html</loc>
-    <lastmod>2026-10-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://arcanusonline.com/wiki/guerrero.html</loc>
-    <lastmod>2026-10-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://arcanusonline.com/wiki/mago.html</loc>
-    <lastmod>2026-10-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://arcanusonline.com/wiki/paladin.html</loc>
-    <lastmod>2026-10-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
