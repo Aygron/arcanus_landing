@@ -513,7 +513,8 @@ ${menu}
 
 // --- Automated Sitemap Generator (zero #fragment URLs) ---
 
-function buildSitemap(lastmod, wikiPages) {
+// Sin <lastmod>: Google solo lo usa si la fecha es real para cada página
+function buildSitemap(wikiPages) {
     const homeImages = [
         { loc: `${BASE_URL}/img/og-banner.jpg`, title: 'Arcanus Online - MMORPG Argentino basado en Argentum Online', caption: 'Banner oficial de Arcanus Online, sucesor de Tierras del Sur con motor gráfico renovado a +150 FPS' },
         { loc: `${BASE_URL}/img/1.webp`, title: 'Combate PvP en Arcanus Online', caption: 'Agite PvP clásico entre jugadores en Arcanus Online' },
@@ -541,7 +542,6 @@ function buildSitemap(lastmod, wikiPages) {
 
         return `  <url>
     <loc>${fullLoc}</loc>
-    <lastmod>${lastmod}</lastmod>
     <changefreq>${page.changefreq}</changefreq>
     <priority>${page.priority}</priority>${hreflang}${imagesXml}
   </url>`;
@@ -590,8 +590,6 @@ function build() {
     const wiki = loadJSON('wiki.json');
     const articulos = wikiEntries(wiki);
 
-    const lastmod = descarga.updatedAt || '2026-10-29';
-
     // Minify css/style.css -> css/style.min.css
     const rawCssPath = path.join(ROOT, 'css', 'style.css');
     const minCssPath = path.join(ROOT, 'css', 'style.min.css');
@@ -631,7 +629,7 @@ function build() {
     }
 
     const wikiPages = [null, ...articulos].map(e => ({ loc: `/wiki/${e ? `${e.slug}.html` : ''}`, changefreq: 'monthly', priority: e ? '0.6' : '0.7' }));
-    fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), buildSitemap(lastmod, wikiPages), 'utf-8');
+    fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), buildSitemap(wikiPages), 'utf-8');
 
     // dist/: la web lista para publicar
     // Se vacía sin borrar la carpeta: la vista previa puede tenerla abierta
