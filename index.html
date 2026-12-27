@@ -181,7 +181,7 @@
     }
     </script>
 
-    <link rel="stylesheet" href="css/style.min.css?v=914507f2">
+    <link rel="stylesheet" href="css/style.min.css?v=131d66ca">
     <!-- Preload de recursos críticos -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -207,7 +207,7 @@
 
             <ul class="nav-menu" id="main-menu">
                 <li><a href="/#hero">Inicio</a></li>
-                <li><a href="/#noticias">Noticias</a></li>
+                <li><a href="/noticias/">Noticias</a></li>
                 <li><a href="/wiki/">Wiki</a></li>
                 <li><a href="/#gallery">Galería</a></li>
                 <li><a href="/reglamento.html">Reglas</a></li>
@@ -282,71 +282,54 @@
                 <h2>Últimas noticias</h2>
                 <p>Novedades, eventos y actualizaciones de Arcanus Online</p>
             </header>
-            <div class="news-grid" id="news-grid">
+            <div class="news-grid">
                 <!-- BUILD:NOTICIAS -->
-                <article class="news-card" data-news-id="4">
+                <article class="news-card">
                     <div class="news-card-image"><img src="img/6.webp" alt="¡Actualización de Balance!" width="400" height="400" loading="lazy" decoding="async"></div>
                     <div class="news-card-body">
                         <div class="news-card-top">
                             <span class="news-card-category">Notas del parche</span>
                             <span class="news-card-date">18 MAR 2026</span>
                         </div>
-                        <h3 class="news-card-title">¡Actualización de Balance!</h3>
+                        <h3 class="news-card-title"><a href="/noticias/4.html">¡Actualización de Balance!</a></h3>
                         <p class="news-card-excerpt">Queremos contarles que en los últimos meses hemos trabajado mucho sobre clases, armas, hechizos, resistencia mágica, objetos y bonificadores de raza para seguir mejorando el balance general del juego.</p>
                         <div class="news-card-footer">
                             <span class="news-card-author">por Aygron</span>
-                            <button type="button" class="news-card-readmore" data-news-id="4" aria-label="Leer noticia: ¡Actualización de Balance!">Leer más &rarr;</button>
+                            <span class="news-card-readmore" aria-hidden="true">Leer más &rarr;</span>
                         </div>
                     </div>
                 </article>
-                <article class="news-card" data-news-id="1">
+                <article class="news-card">
                     <div class="news-card-image"><img src="img/4.webp" alt="¡Bienvenidos a todos los que se suman día a día a nuestra comunidad! ⚔️" width="400" height="400" loading="lazy" decoding="async"></div>
                     <div class="news-card-body">
                         <div class="news-card-top">
                             <span class="news-card-category">Comunidad</span>
                             <span class="news-card-date">10 MAR 2026</span>
                         </div>
-                        <h3 class="news-card-title">¡Bienvenidos a todos los que se suman día a día a nuestra comunidad! ⚔️</h3>
+                        <h3 class="news-card-title"><a href="/noticias/1.html">¡Bienvenidos a todos los que se suman día a día a nuestra comunidad! ⚔️</a></h3>
                         <p class="news-card-excerpt">Si recién nos conocés: somos un proyecto con la esencia de TDS1 y un motor gráfico renovado. Te contamos cómo crear tu personaje, llegar al nivel máximo y empezar a agitar.</p>
                         <div class="news-card-footer">
                             <span class="news-card-author">por Aygron</span>
-                            <button type="button" class="news-card-readmore" data-news-id="1" aria-label="Leer noticia: ¡Bienvenidos a todos los que se suman día a día a nuestra comunidad! ⚔️">Leer más &rarr;</button>
+                            <span class="news-card-readmore" aria-hidden="true">Leer más &rarr;</span>
                         </div>
                     </div>
                 </article>
-                <article class="news-card" data-news-id="2">
+                <article class="news-card">
                     <div class="news-card-image"><img src="img/1.webp" alt="Convocatoria abierta – Equipo Arcanus Online" width="400" height="400" loading="lazy" decoding="async"></div>
                     <div class="news-card-body">
                         <div class="news-card-top">
                             <span class="news-card-category">Comunidad</span>
                             <span class="news-card-date">12 NOV 2025</span>
                         </div>
-                        <h3 class="news-card-title">Convocatoria abierta – Equipo Arcanus Online</h3>
+                        <h3 class="news-card-title"><a href="/noticias/2.html">Convocatoria abierta – Equipo Arcanus Online</a></h3>
                         <p class="news-card-excerpt">¿Querés formar parte del desarrollo de Arcanus Online? Estamos incorporando nuevos colaboradores para distintas áreas del proyecto.</p>
                         <div class="news-card-footer">
                             <span class="news-card-author">por Aygron</span>
-                            <button type="button" class="news-card-readmore" data-news-id="2" aria-label="Leer noticia: Convocatoria abierta – Equipo Arcanus Online">Leer más &rarr;</button>
+                            <span class="news-card-readmore" aria-hidden="true">Leer más &rarr;</span>
                         </div>
                     </div>
                 </article>
-                <article class="news-card news-card-hidden" data-news-id="3">
-                    <div class="news-card-image"><img src="img/fondo_banner.webp" alt="Nota del equipo de Arcanus Online" width="1568" height="896" loading="lazy" decoding="async"></div>
-                    <div class="news-card-body">
-                        <div class="news-card-top">
-                            <span class="news-card-category">Comunidad</span>
-                            <span class="news-card-date">16 OCT 2025</span>
-                        </div>
-                        <h3 class="news-card-title">Nota del equipo de Arcanus Online</h3>
-                        <p class="news-card-excerpt">Queremos contarles algo con total transparencia.</p>
-                        <div class="news-card-footer">
-                            <span class="news-card-author">por Aygron</span>
-                            <button type="button" class="news-card-readmore" data-news-id="3" aria-label="Leer noticia: Nota del equipo de Arcanus Online">Leer más &rarr;</button>
-                        </div>
-                    </div>
-                </article>
-                <button type="button" class="news-show-more" id="news-show-more">
-                    <i class="fas fa-newspaper" aria-hidden="true"></i> Ver noticias anteriores (1 más)
-                </button>
+                <a href="/noticias/" class="news-show-more"><i class="fas fa-newspaper" aria-hidden="true"></i> Ver todas las noticias</a>
                 <!-- /BUILD:NOTICIAS -->
             </div>
         </section>
@@ -394,40 +377,6 @@
             </div>
         </section>
         <!-- /BUILD:ABOUT -->
-
-        <!-- Modal de noticia completa -->
-        <div id="news-modal" class="news-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modal-title">
-            <div class="news-modal-overlay" data-news-close></div>
-            <div class="news-modal-content">
-                <button type="button" class="news-modal-close" data-news-close aria-label="Cerrar noticia">&times;</button>
-                <div class="news-modal-header">
-                    <span class="news-modal-category" id="modal-category"></span>
-                    <span class="news-modal-date" id="modal-date"></span>
-                </div>
-                <h2 id="modal-title">Detalle de noticia</h2>
-                <div class="news-modal-image" id="modal-image-wrap">
-                    <img id="modal-image" src="" alt="">
-                </div>
-                <div class="news-modal-body" id="modal-body"></div>
-                <div class="news-modal-footer">
-                    <div class="news-modal-meta-actions">
-                        <span id="modal-author"></span>
-                        <button type="button" class="news-copy-link-btn" id="news-copy-link">
-                            <i class="fas fa-link" aria-hidden="true"></i> <span>Copiar enlace</span>
-                        </button>
-                    </div>
-                    <div class="news-modal-social">
-                        <span>MÁS MANERAS DE CONECTAR:</span>
-                        <a href="https://www.facebook.com/ArcanusOnline/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
-                        <a href="https://www.twitch.tv/arcanusonline" target="_blank" rel="noopener noreferrer" aria-label="Twitch"><i class="fab fa-twitch" aria-hidden="true"></i></a>
-                        <a href="https://x.com/ArcanusOnline" target="_blank" rel="noopener noreferrer" aria-label="X"><i class="fab fa-twitter" aria-hidden="true"></i></a>
-                        <a href="https://www.youtube.com/@ArcanusOnline" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
-                        <a href="https://discord.com/invite/DYFFeHKyw7" target="_blank" rel="noopener noreferrer" aria-label="Discord"><i class="fab fa-discord" aria-hidden="true"></i></a>
-                        <a href="https://instagram.com/arcanusonline" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
-                    </div>
-                </div>
-            </div>
-        </div>
 
         <!-- 4. GALERÍA - Capturas in-game + Contenido en redes -->
         <section id="gallery" class="container">
@@ -735,7 +684,7 @@
     </footer>
     <!-- /BUILD:FOOTER -->
 
-    <script src="js/main.js?v=686e9bee" defer></script>
+    <script src="js/main.js?v=122b528f" defer></script>
 
     <!-- The Lightbox -->
     <div id="myLightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Galería de capturas de Arcanus Online" tabindex="-1">

@@ -29,14 +29,14 @@ arcanus_landing/
 │
 ├── css/style.css                     # Estilos globales del sitio
 ├── js/
-│   ├── main.js                       # Modal noticias (#noticia-ID), FAQ, lightbox y menú móvil
+│   ├── main.js                       # FAQ, enlaces viejos de noticias (#noticia-ID), lightbox y menú móvil
 │   └── colaborar.js                  # Lógica interactiva de contribuciones
 │
 ├── data/                             # Contenido editable sin tocar HTML/JS
 │   ├── about.json                    # Tarjetas de "¿Qué es Arcanus Online?"
 │   ├── descarga.json                 # Versión del cliente + mirrors + requisitos + VirusTotal
 │   ├── faq.json                      # Preguntas frecuentes (+ Schema.org FAQPage)
-│   ├── noticias.json                 # Noticias (las escribe el backoffice)
+│   ├── noticias.json                 # Noticias: genera /noticias/ y una página por noticia, /noticias/ID.html (las escribe el backoffice)
 │   └── wiki.json                     # Wiki: genera /wiki/ y una página por artículo (la escribe el backoffice)
 │
 ├── img/                              # Imágenes optimizadas (.webp, og-banner.jpg 1200×630, favicon.png 64×64)

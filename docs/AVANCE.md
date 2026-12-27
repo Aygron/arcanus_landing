@@ -25,7 +25,7 @@ La web nueva está publicada en Cloudflare: cada cambio en `main` sale solo. El 
 ### Web
 
 - [x] Rediseño estilo MMORPG clásico, para PC y celular
-- [x] Noticias corregidas
+- [x] Noticias corregidas, con una página por noticia (`/noticias/ID.html`). Los enlaces viejos `/#noticia-ID` siguen andando
 - [x] Wiki recuperada, con una página por artículo
 - [x] Estado del servidor y jugadores conectados (sin el número cuando no hay nadie)
 - [x] Página de error 404 y botón de arrepentimiento
