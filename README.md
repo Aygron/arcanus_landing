@@ -94,10 +94,12 @@ Los cambios en `main` se publican solos en uno o dos minutos.
 |---|---|
 | `bosque.webp` / `bosque-mobile.webp` | Fondo de la portada, en PC y en celular |
 | `logo-arcanus.webp` / `logo-arcanus.png` | Logo de la portada / logo para los buscadores |
-| `icono-arcanus.png` / `icono-arcanus-180.png` | Pestaña y menú / acceso directo en celulares |
+| `icono-a.png` / `icono-a-180.png` | Pestaña y menú / acceso directo en celulares |
 | `og-arcanus.jpg` (1200×630) | Vista previa al compartir la web, y las noticias sin tarjeta propia |
 | `og-banner.jpg` | Banner anterior. No borrar: lo usan enlaces ya compartidos |
 | `piedra.webp`, `madera.webp`, `pergamino.webp` | Texturas |
+
+El ícono en tamaño grande y en `.ico`, para los programas del juego, está en `docs/marca/`. No se publica en la web.
 
 **Si cambiás una imagen ya publicada, guardala con otro nombre** y actualizá las referencias. Los navegadores
 la recuerdan durante un año y, con el mismo nombre, seguirían mostrando la vieja.
