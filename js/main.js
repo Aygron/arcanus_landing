@@ -159,11 +159,19 @@
         openNewsFromHash();
         window.addEventListener('hashchange', openNewsFromHash);
 
-        // Delegated click handlers (FAQ, Lightbox)
+        // Delegated click handlers (FAQ, copy link, Lightbox)
         document.addEventListener('click', function (e) {
             const faqBtn = e.target.closest('.faq-question');
             if (faqBtn) {
                 toggleFAQ(faqBtn);
+                return;
+            }
+
+            const copyBtn = e.target.closest('[data-copiar]');
+            if (copyBtn) {
+                navigator.clipboard.writeText(copyBtn.dataset.copiar)
+                    .then(() => { copyBtn.textContent = '¡Enlace copiado!'; })
+                    .catch(() => { window.prompt('Copiá el enlace:', copyBtn.dataset.copiar); });
                 return;
             }
 

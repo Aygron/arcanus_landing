@@ -524,6 +524,18 @@ main.container { padding-block: 40px var(--aire); }
 .wiki-texto { overflow-wrap: anywhere; }
 .wiki-texto img { margin-block: 14px; border: 2px solid #1a0f07; }
 .wiki-jugar { margin: 28px 0 0; padding-top: 16px; border-top: 1px solid rgba(90, 55, 20, 0.5); }
+.compartir { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 28px; }
+.compartir :is(a, button) {
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1px solid var(--cuero);
+    border-radius: 5px;
+    background: rgba(255, 246, 220, 0.45);
+    color: var(--rojo-oscuro);
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+}
 .noticia-datos { color: var(--tinta-tenue); }
 .noticia-imagen { width: 100%; max-height: 360px; margin-bottom: 18px; border: 2px solid #1a0f07; object-fit: cover; }
 .wiki-buscar { display: block; margin: 20px 0; font-weight: 700; }

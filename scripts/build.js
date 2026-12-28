@@ -445,11 +445,14 @@ function buildPortalPage({ file, title, description, image, head = '', body, asi
     <title>${escapeHtml(title.page)}</title>
     <meta name="description" content="${escapeHtml(description)}">
     <link rel="canonical" href="${url}">
+    <meta property="og:site_name" content="Arcanus Online">
+    <meta property="og:locale" content="es_AR">
     <meta property="og:type" content="article">
     <meta property="og:url" content="${url}">
     <meta property="og:title" content="${escapeHtml(title.short)}">
     <meta property="og:description" content="${escapeHtml(description)}">
     <meta property="og:image" content="${escapeHtml(image || `${BASE_URL}/img/og-banner.jpg`)}">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" type="image/png" href="/img/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -538,6 +541,21 @@ function newsDate(noticia) {
     return `<time datetime="${escapeHtml(noticia.fecha)}">${formatStaticDate(noticia.fecha).toLowerCase()}</time>`;
 }
 
+function buildShareLinks(noticia) {
+    const url = encodeURIComponent(BASE_URL + newsPath(noticia));
+    const texto = encodeURIComponent(noticia.titulo);
+    const redes = [
+        ['WhatsApp', 'fab fa-whatsapp', `https://wa.me/?text=${texto}%20${url}`],
+        ['Facebook', 'fab fa-facebook-f', `https://www.facebook.com/sharer/sharer.php?u=${url}`],
+        ['X', 'fab fa-twitter', `https://x.com/intent/post?text=${texto}&amp;url=${url}`],
+    ];
+    return `            <div class="compartir">
+                <strong>Compartir:</strong>
+${redes.map(([red, icono, href]) => `                <a href="${href}" target="_blank" rel="noopener noreferrer"><i class="${icono}" aria-hidden="true"></i> ${red}</a>`).join('\n')}
+                <button type="button" data-copiar="${BASE_URL}${newsPath(noticia)}">Copiar enlace</button>
+            </div>`;
+}
+
 function buildNewsPage(noticias, noticia, shared) {
     const others = noticias.filter(n => n !== noticia).slice(0, 5);
     const imagen = (noticia.imagen || '').trim();
@@ -561,14 +579,18 @@ function buildNewsPage(noticias, noticia, shared) {
         file: newsPath(noticia).slice(1),
         title: { page: `${noticia.titulo} | Arcanus Online`, short: noticia.titulo },
         description: plainText(`${lead} ${contenido}`, 155),
-        image: imageUrl,
-        head: `\n    <script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`,
+        // Las imágenes de las noticias suelen ser capturas chicas, que al compartir salen como miniatura. Para la
+        // vista previa se usa la tarjeta de 1200 px que dibuja el backoffice o, si no hay, el banner general.
+        image: noticia.tarjeta ? new URL(fromRoot(noticia.tarjeta), BASE_URL).href : '',
+        head: `\n    <meta property="article:published_time" content="${escapeHtml(noticia.fecha)}">` +
+             `\n    <script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`,
         body: `            <p class="wiki-ruta"><a href="/noticias/">Noticias</a> / ${escapeHtml(noticia.categoria)}</p>
             <h1>${escapeHtml(noticia.titulo)}</h1>
             <p class="noticia-datos">${newsDate(noticia)} · por ${escapeHtml(noticia.autor)}</p>
 ${imagen ? `            <img class="noticia-imagen" src="${escapeHtml(fromRoot(imagen))}" alt="">\n` : ''}${lead}            <div class="wiki-texto">
 ${contenido}
             </div>
+${buildShareLinks(noticia)}
 ${PLAY_CTA}`,
         asideLabel: 'Más noticias',
         aside: `                <h2>Más noticias</h2>
