@@ -453,7 +453,7 @@ function buildPortalPage({ file, title, description, image, head = '', body, asi
     <meta property="og:description" content="${escapeHtml(description)}">
     <meta property="og:image" content="${escapeHtml(image || `${BASE_URL}/img/og-arcanus.jpg`)}">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="icon" type="image/png" href="/img/icono-arcanus.png">
+    <link rel="icon" type="image/png" href="/img/icono-a.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 ${externalCss}
