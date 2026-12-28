@@ -1,6 +1,6 @@
 # Arcanus Online — Landing Page
 
-Landing page oficial de **Arcanus Online**, el MMORPG 2D gratuito basado en Argentum Online y desarrollado por referentes de Tierras del Sur. Presenta el juego, capturas reales, noticias compartibles, descarga verificada por VirusTotal, guías SEO de ecosistema AO/descarga y página de contribuciones.
+Landing page oficial de **Arcanus Online**, el MMORPG 2D gratuito basado en Argentum Online y desarrollado por un equipo independiente. Presenta el juego, capturas reales, noticias compartibles, descarga verificada por VirusTotal, guías SEO de ecosistema AO/descarga y página de contribuciones.
 
 **[Ver el sitio en vivo](https://arcanusonline.com/)**
 

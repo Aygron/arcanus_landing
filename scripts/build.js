@@ -605,7 +605,7 @@ function buildNewsIndex(noticias, shared) {
     return buildPortalPage({
         file: 'noticias/index.html',
         title: { page: 'Noticias de Arcanus Online', short: 'Noticias de Arcanus Online' },
-        description: 'Novedades, eventos, notas del parche y actualizaciones de Arcanus Online, el servidor de Argentum Online del staff de Tierras del Sur.',
+        description: 'Novedades, eventos, notas del parche y actualizaciones de Arcanus Online, un servidor de Argentum Online con la esencia de siempre.',
         body: `            <h1>Noticias de Arcanus Online</h1>
             <p>Novedades, eventos y actualizaciones del juego.</p>
             <div class="wiki-categoria">
@@ -628,9 +628,9 @@ ${noticias.map(n => `                    <li><a href="${newsPath(n)}">${escapeHt
 // Sin <lastmod>: Google solo lo usa si la fecha es real para cada página
 function buildSitemap(generatedPages) {
     const homeImages = [
-        { loc: `${BASE_URL}/img/og-arcanus.jpg`, title: 'Arcanus Online - MMORPG Argentino basado en Argentum Online', caption: 'Banner oficial de Arcanus Online, sucesor de Tierras del Sur con motor gráfico renovado a +150 FPS' },
+        { loc: `${BASE_URL}/img/og-arcanus.jpg`, title: 'Arcanus Online - MMORPG Argentino basado en Argentum Online', caption: 'Banner oficial de Arcanus Online: hay tierras que no se olvidan' },
         { loc: `${BASE_URL}/img/1.webp`, title: 'Combate PvP en Arcanus Online', caption: 'Agite PvP clásico entre jugadores en Arcanus Online' },
-        { loc: `${BASE_URL}/img/2.webp`, title: 'Batalla multitudinaria en Arcanus Online', caption: 'Batallas masivas fluidas estilo Argentum Online y Tierras del Sur' },
+        { loc: `${BASE_URL}/img/2.webp`, title: 'Batalla multitudinaria en Arcanus Online', caption: 'Batallas masivas fluidas en Arcanus Online' },
         { loc: `${BASE_URL}/img/3.webp`, title: 'Mazmorras de Arcanus Online', caption: 'Exploración de mazmorras y tesoros en Arcanus Online' },
         { loc: `${BASE_URL}/img/4.webp`, title: 'Eventos oficiales de la comunidad', caption: 'Staff y comunidad reunidos en eventos de Arcanus Online' },
         { loc: `${BASE_URL}/img/6.webp`, title: 'Magia y combate clásico en Arcanus Online', caption: 'Hechizos, intervalos clásicos y drop en combate PvP' },
