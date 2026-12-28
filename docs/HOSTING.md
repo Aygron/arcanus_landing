@@ -1,6 +1,49 @@
-# Pasar la web de Netlify a Cloudflare
+# Cómo se publica la web
 
-Usamos **Cloudflare Workers con archivos estáticos**. Es lo que Cloudflare recomienda hoy en lugar de Pages.
+La web está en **Cloudflare Workers con archivos estáticos** desde el 23 de diciembre de 2026. Antes estaba en Netlify.
+
+- Cada cambio en `main` publica la web sola, en uno o dos minutos.
+- `scripts/build.js` arma la carpeta `dist/`, que es lo único que se publica.
+- `worker/index.mjs` atiende la portada, `/wiki/`, `/noticias/`, las direcciones sin `.html` (las redirige) y `/api/estado`. El plan
+  gratis de Workers tiene un límite diario de estos pedidos; el resto de los archivos no cuenta.
+- `_headers` tiene los encabezados de seguridad. Mientras exista `netlify.toml`, un cambio va en los dos.
+
+Para saber si un cambio salió: Cloudflare > **Workers & Pages** > `arcanus-web`, o en GitHub, el control
+**Workers Builds: arcanus-web** del último cambio de `main`.
+
+**Si algo salió mal:** en `arcanus-web` > **Deployments**, volvé a la versión anterior. Después corregí `main`,
+porque el próximo cambio publica otra vez lo que haya ahí.
+
+## Configuración
+
+| Qué | Valor |
+|---|---|
+| Proyecto | `arcanus-web` (tiene que ser exactamente ese) |
+| Repositorio | `Aygron/arcanus_landing`, conectado desde **Settings** > **Build** |
+| Rama de producción | `main` |
+| Build command | `npm run build` |
+| Deploy command | `npx wrangler deploy` |
+| Dominio | `arcanusonline.com`, en **Settings** > **Domains & Routes** |
+| `www` | Registro DNS **AAAA** `100::` con la nube naranja, y la regla **Redirect from WWW to root** |
+
+En el DNS, no toques `stats`, los registros de correo (MX, TXT) ni los del túnel.
+
+## Vista previa de los pull requests
+
+El control **Workers Builds: arcanus-web** viene fallando en los pull requests, aunque después `main` se publica bien.
+No se sabe la causa: el detalle está en el registro de esa compilación, en Cloudflare. No impide unir los cambios.
+
+Mientras Netlify siga abierto, su vista previa funciona (**Deploy Preview**), sin el estado del servidor.
+Sin Netlify, se revisa en la PC con `npm run build` y `npm run start`.
+
+## Cerrar Netlify
+
+Desde el 30 de diciembre de 2026, si la web siguió bien:
+
+1. Borrá el sitio en Netlify.
+2. Borrá el archivo `netlify.toml` y sacá sus menciones de esta página y del `README.md`.
+
+## Por qué Cloudflare
 
 | | Netlify gratis | Cloudflare gratis |
 |---|---|---|
@@ -8,56 +51,7 @@ Usamos **Cloudflare Workers con archivos estáticos**. Es lo que Cloudflare reco
 | Visitas | También gastan créditos | Los archivos de la web no tienen límite |
 | Dominio | Aparte | Ya está en Cloudflare |
 
-Además conserva las direcciones terminadas en `.html`, que son las que conoce Google. Pages las redirige.
-
-La web no se corta: Netlify sigue funcionando hasta el paso 3.
-
-## 1. Subir los cambios
-
-Unir a `main` el PR de la rama `arreglos-web`. Netlify también lo publica; lo único que ahí no
-se ve es el estado del servidor.
-
-## 2. Crear el proyecto
-
-1. Cloudflare > **Workers & Pages** > **Create application** > **GitHub** > autorizá solo el repositorio `arcanus_landing`.
-   Tiene que quedar conectado a **`Aygron/arcanus_landing`**. No uses la opción de clonar desde una dirección:
-   crea una copia del repositorio, y los cambios que se suben acá no llegan a la web.
-   Se revisa en `arcanus-web` > **Settings** > **Build**.
-2. Completá:
-   - Nombre: `arcanus-web` (tiene que ser exactamente ese)
-   - Build command: `npm run build`
-   - Deploy command: `npx wrangler deploy` (ya viene)
-   - Rama de producción: `main`
-3. **Save and Deploy**.
-4. Abrí la dirección terminada en `workers.dev` y revisá: portada con el estado del servidor, noticias, wiki,
-   reglamento y descarga.
-
-Si algo se ve mal, no sigas: la web verdadera todavía no cambió.
-
-## 3. Pasar el dominio
-
-1. Cloudflare > `arcanusonline.com` > **DNS**. **Sacale una captura a la lista completa**: sirve para volver atrás.
-2. Borrá solo el registro `arcanusonline.com` (o `@`) que apunta a Netlify. No toques `stats`, los de correo (MX, TXT) ni los del túnel.
-3. Enseguida: **Workers & Pages** > `arcanus-web` > **Settings** > **Domains & Routes** > **Add** > **Custom Domain** > `arcanusonline.com`.
-4. Abrí `https://arcanusonline.com` y `https://arcanusonline.com/api/estado`. La segunda tiene que mostrar un texto con `"estado"`.
-5. Para `www`: en DNS, cambiá el registro `www` por uno tipo **AAAA**, contenido `100::`, con la nube naranja.
-   Después, **Rules** > **Redirect Rules** > plantilla **Redirect from WWW to root** > **Deploy**.
-
-Entre el 2 y el 3 la web puede dejar de verse un momento. Hacelo en un horario tranquilo.
-
-**Para volver atrás:** quitá el Custom Domain y cargá otra vez el registro de la captura.
-
-## 4. Cerrar Netlify
-
-Esperá una semana. Después borrá el sitio en Netlify y el archivo `netlify.toml`.
-
-## Cómo queda
-
-- Cada cambio en `main` publica la web sola.
-- `scripts/build.js` arma la carpeta `dist/`, que es lo único que se publica.
-- `worker/index.mjs` atiende la portada, `/wiki/` y `/api/estado`. El plan gratis de Workers tiene un límite diario de
-  estos pedidos; el resto de los archivos no cuenta.
-- `_headers` tiene los encabezados de seguridad. Mientras exista `netlify.toml`, un cambio va en los dos.
+Además conserva las direcciones terminadas en `.html`, que son las que conoce Google. Cloudflare Pages las redirige.
 
 ## Estado del servidor
 
