@@ -9,9 +9,9 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://arcanusonline.com/"/>
     <xhtml:link rel="alternate" hreflang="es-AR" href="https://arcanusonline.com/"/>
     <image:image>
-      <image:loc>https://arcanusonline.com/img/og-banner.jpg</image:loc>
+      <image:loc>https://arcanusonline.com/img/og-arcanus.jpg</image:loc>
       <image:title>Arcanus Online - MMORPG Argentino basado en Argentum Online</image:title>
-      <image:caption>Banner oficial de Arcanus Online, sucesor de Tierras del Sur con motor gráfico renovado a +150 FPS</image:caption>
+      <image:caption>Banner oficial de Arcanus Online: hay tierras que no se olvidan</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://arcanusonline.com/img/1.webp</image:loc>
@@ -21,7 +21,7 @@
     <image:image>
       <image:loc>https://arcanusonline.com/img/2.webp</image:loc>
       <image:title>Batalla multitudinaria en Arcanus Online</image:title>
-      <image:caption>Batallas masivas fluidas estilo Argentum Online y Tierras del Sur</image:caption>
+      <image:caption>Batallas masivas fluidas en Arcanus Online</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://arcanusonline.com/img/3.webp</image:loc>

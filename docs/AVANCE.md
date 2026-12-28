@@ -3,7 +3,7 @@
 Registro del trabajo en la web y el backoffice. Empezá por acá para retomar.
 Este repositorio es público: no anotar claves, nombres de GM ni datos de la VPS.
 
-**Última actualización:** 23 de diciembre de 2026
+**Última actualización:** 28 de diciembre de 2026
 
 ## Dónde quedamos
 
@@ -54,6 +54,8 @@ Se probó con copias y simuladores. Falta probarlo con GitHub y Discord reales.
 
 | Tema | Decisión |
 |---|---|
+| Estética | Logo nuevo, bosque arcano de noche, runas violetas y celestes. Pixel art detallado, no de 8 bits |
+| Textos | Con voseo y cercanos. Guiños al origen del juego, sin nombrar a otros servidores |
 | Hosting | Cloudflare Workers, en lugar de Netlify |
 | Noticias y wiki | Cuando el backoffice esté instalado, se editan solo ahí |
 | Accesos | Los Administradores ven todo; los demás GM, solo lo que se les habilite |

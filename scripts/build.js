@@ -386,7 +386,7 @@ ${mirrorsHTML}
 
                 <div class="security-buttons">
                     <h3><i class="fas fa-shield-virus" aria-hidden="true"></i> Verificación de Seguridad</h3>
-                    <p>Comprueba la seguridad de nuestros archivos en VirusTotal:</p>
+                    <p>Comprobá la seguridad de nuestros archivos en VirusTotal:</p>
                     <div class="security-grid">${virusTotalHTML}
                     </div>
                 </div>
@@ -451,9 +451,9 @@ function buildPortalPage({ file, title, description, image, head = '', body, asi
     <meta property="og:url" content="${url}">
     <meta property="og:title" content="${escapeHtml(title.short)}">
     <meta property="og:description" content="${escapeHtml(description)}">
-    <meta property="og:image" content="${escapeHtml(image || `${BASE_URL}/img/og-banner.jpg`)}">
+    <meta property="og:image" content="${escapeHtml(image || `${BASE_URL}/img/og-arcanus.jpg`)}">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="icon" type="image/png" href="/img/favicon.png">
+    <link rel="icon" type="image/png" href="/img/icono-arcanus.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 ${externalCss}
@@ -605,7 +605,7 @@ function buildNewsIndex(noticias, shared) {
     return buildPortalPage({
         file: 'noticias/index.html',
         title: { page: 'Noticias de Arcanus Online', short: 'Noticias de Arcanus Online' },
-        description: 'Novedades, eventos, notas del parche y actualizaciones de Arcanus Online, el servidor de Argentum Online del staff de Tierras del Sur.',
+        description: 'Novedades, eventos, notas del parche y actualizaciones de Arcanus Online, un servidor de Argentum Online con la esencia de siempre.',
         body: `            <h1>Noticias de Arcanus Online</h1>
             <p>Novedades, eventos y actualizaciones del juego.</p>
             <div class="wiki-categoria">
@@ -628,9 +628,9 @@ ${noticias.map(n => `                    <li><a href="${newsPath(n)}">${escapeHt
 // Sin <lastmod>: Google solo lo usa si la fecha es real para cada página
 function buildSitemap(generatedPages) {
     const homeImages = [
-        { loc: `${BASE_URL}/img/og-banner.jpg`, title: 'Arcanus Online - MMORPG Argentino basado en Argentum Online', caption: 'Banner oficial de Arcanus Online, sucesor de Tierras del Sur con motor gráfico renovado a +150 FPS' },
+        { loc: `${BASE_URL}/img/og-arcanus.jpg`, title: 'Arcanus Online - MMORPG Argentino basado en Argentum Online', caption: 'Banner oficial de Arcanus Online: hay tierras que no se olvidan' },
         { loc: `${BASE_URL}/img/1.webp`, title: 'Combate PvP en Arcanus Online', caption: 'Agite PvP clásico entre jugadores en Arcanus Online' },
-        { loc: `${BASE_URL}/img/2.webp`, title: 'Batalla multitudinaria en Arcanus Online', caption: 'Batallas masivas fluidas estilo Argentum Online y Tierras del Sur' },
+        { loc: `${BASE_URL}/img/2.webp`, title: 'Batalla multitudinaria en Arcanus Online', caption: 'Batallas masivas fluidas en Arcanus Online' },
         { loc: `${BASE_URL}/img/3.webp`, title: 'Mazmorras de Arcanus Online', caption: 'Exploración de mazmorras y tesoros en Arcanus Online' },
         { loc: `${BASE_URL}/img/4.webp`, title: 'Eventos oficiales de la comunidad', caption: 'Staff y comunidad reunidos en eventos de Arcanus Online' },
         { loc: `${BASE_URL}/img/6.webp`, title: 'Magia y combate clásico en Arcanus Online', caption: 'Hechizos, intervalos clásicos y drop en combate PvP' },

@@ -1,16 +1,16 @@
 /* =========================================================
    ARCANUS ONLINE
-   Piedra agrietada, pergamino y madera (herencia de Tierras
-   del Sur) con el portal y los estandartes del cliente.
+   Piedra, pergamino y madera a la luz violeta y celeste
+   de las runas: lo medieval con lo arcano.
    Orden: base, piezas comunes, encabezado, portada, portal,
    secciones, descarga, páginas internas, ventanas, celular.
    ========================================================= */
 
 /* ---------- Base ---------- */
 :root {
-    --noche: #080c0e;
-    --piedra: #16262b;
-    --piedra-clara: #2f5059;
+    --noche: #0a0816;
+    --piedra: #1d1638;
+    --piedra-clara: #4d3b86;
     --oro: #e39a3b;
     --oro-claro: #f8cd7c;
     --hueso: #e6dcc6;
@@ -20,7 +20,7 @@
     --cuero: #6a3512;
     --rojo: #a3201a;
     --rojo-oscuro: #7a1712;
-    --portal: #5fc0cf;
+    --portal: #5fdcea;
     --titulos: 'Cinzel', Georgia, 'Times New Roman', serif;
     --texto: 'Alegreya Sans', 'Segoe UI', Arial, sans-serif;
     --header-height: 65px;
@@ -36,7 +36,7 @@ html {
 
 body {
     margin: 0;
-    background: var(--noche) url('../img/piedra.webp') center top;
+    background: linear-gradient(rgba(38, 20, 92, 0.42), rgba(38, 20, 92, 0.42)), var(--noche) url('../img/piedra.webp') center top;
     color: var(--hueso);
     font: 400 1.125rem/1.6 var(--texto);
     overflow-x: clip;
@@ -147,8 +147,8 @@ a:hover { color: #fff; }
     padding: 11px 24px;
     border: 2px solid #060a0b;
     border-radius: 7px;
-    background: linear-gradient(#2c4b54, #14252a);
-    box-shadow: inset 0 1px 0 rgba(170, 220, 230, 0.35), inset 0 -3px 0 rgba(0, 0, 0, 0.4), 0 4px 12px rgba(0, 0, 0, 0.55);
+    background: linear-gradient(#4a3590, #1e1545);
+    box-shadow: inset 0 1px 0 rgba(205, 185, 255, 0.4), inset 0 -3px 0 rgba(0, 0, 0, 0.4), 0 4px 12px rgba(0, 0, 0, 0.55);
     color: #f3e3c4;
     font: 700 1rem/1.2 var(--titulos);
     text-align: center;
@@ -200,7 +200,8 @@ body > header {
     min-height: 62px;
 }
 
-.logo-wrap { text-decoration: none; }
+.logo-wrap { display: flex; align-items: center; gap: 11px; text-decoration: none; }
+.logo-icono { width: 40px; height: 40px; }
 .logo {
     font: 700 1.35rem/1 var(--titulos);
     color: var(--oro);
@@ -243,24 +244,45 @@ body > header {
     height: 44px;
     border: 2px solid #060a0b;
     border-radius: 6px;
-    background: linear-gradient(#2c4b54, #14252a);
+    background: linear-gradient(#4a3590, #1e1545);
     font-size: 1.1rem;
 }
 
 /* ---------- Portada ---------- */
 #hero.portada {
+    position: relative;
+    isolation: isolate;
     display: flex;
     align-items: flex-end;
     justify-content: center;
-    min-height: clamp(560px, calc(100svh - var(--header-height)), 780px);
-    padding: 0 20px 34px;
-    background:
-        linear-gradient(transparent 45%, rgba(6, 9, 11, 0.88) 78%),
-        url('../img/portada.webp') center top / auto 100% no-repeat,
-        radial-gradient(60% 80% at 50% 45%, rgba(150, 78, 22, 0.3), transparent);
-    border-bottom: 3px solid #050708;
-    box-shadow: inset 0 -1px 0 #3b5a62;
+    min-height: clamp(600px, calc(100svh - var(--header-height)), 820px);
+    padding: 22px 20px 30px;
+    background: #0a0816;
+    border-bottom: 3px solid #06040f;
+    box-shadow: inset 0 -1px 0 #57439b;
     text-align: center;
+}
+/* El arte llega nítido hasta 1600 px: más ancho, se funde con la noche */
+#hero.portada::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: min(1600px, 100%);
+    margin-inline: auto;
+    background:
+        linear-gradient(transparent 45%, rgba(8, 6, 20, 0.92) 82%),
+        radial-gradient(48% 52% at 50% 36%, rgba(8, 6, 26, 0.6), transparent),
+        url('../img/bosque.webp') left 35% / max(115%, 1100px) auto no-repeat;
+}
+@media (min-width: 1601px) {
+    #hero.portada::before { mask-image: linear-gradient(90deg, transparent, #000 14% 86%, transparent); }
+}
+.portada-logo {
+    width: auto;
+    height: clamp(250px, 46svh, 430px);
+    margin: 0 auto 10px;
+    filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.7));
 }
 .portada .hero-content { max-width: 800px; }
 .portada h1 {
@@ -268,7 +290,7 @@ body > header {
     font-size: clamp(1.6rem, 3.6vw, 2.5rem);
     text-shadow: 0 2px 4px #000, 0 0 24px #000;
 }
-.portada .hero-story { max-width: 640px; margin: 0 auto 20px; font-size: 1.18rem; line-height: 1.45; text-shadow: 0 1px 3px #000, 0 0 12px #000; }
+.portada .hero-story { max-width: 640px; margin: 0 auto 20px; font-size: 1.18rem; line-height: 1.45; text-wrap: balance; text-shadow: 0 1px 3px #000, 0 0 12px #000; }
 .hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
 
 .estado {
@@ -360,7 +382,7 @@ body > header {
     padding: 10px 22px;
     border: 2px solid #060a0b;
     border-radius: 7px;
-    background: linear-gradient(#2c4b54, #14252a);
+    background: linear-gradient(#4a3590, #1e1545);
     color: var(--hueso);
     font-weight: 700;
     text-decoration: none;
@@ -388,21 +410,21 @@ body > header {
     width: 58px;
     height: 88px;
     padding-bottom: 14px;
-    background: linear-gradient(90deg, rgba(0, 0, 0, 0.35), transparent 30% 70%, rgba(0, 0, 0, 0.35)), #12424c;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.35), transparent 30% 70%, rgba(0, 0, 0, 0.35)), #43298c;
     border-top: 5px solid #6b4a2c;
     clip-path: polygon(0 0, 100% 0, 100% 78%, 50% 100%, 0 78%);
     color: var(--oro-claro);
     font-size: 1.4rem;
 }
-.about-pillar-card:nth-child(even) .about-pillar-icon { background-color: var(--rojo); }
+.about-pillar-card:nth-child(even) .about-pillar-icon { background-color: #0f5c6c; }
 .about-guide-strip { margin-top: 26px; text-align: center; }
 .about-guide-strip p { margin-bottom: 4px; }
 .about-guide-link { font-weight: 700; }
 
 /* ---------- Galería ---------- */
 #gallery,
-#faq { border-top: 1px solid #2a4148; }
-#gallery { background: rgba(4, 7, 8, 0.6); box-shadow: 0 0 0 100vmax rgba(4, 7, 8, 0.6); clip-path: inset(0 -100vmax); }
+#faq { border-top: 1px solid #3a2d68; }
+#gallery { background: rgba(6, 4, 18, 0.6); box-shadow: 0 0 0 100vmax rgba(6, 4, 18, 0.6); clip-path: inset(0 -100vmax); }
 .gallery-screenshots-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .gallery-shot {
     position: relative;
@@ -651,7 +673,7 @@ body > footer {
     height: 50px;
     border: 2px solid #060a0b;
     border-radius: 6px;
-    background: linear-gradient(#2c4b54, #14252a);
+    background: linear-gradient(#4a3590, #1e1545);
     font-size: 1.4rem;
     line-height: 1;
 }
@@ -681,14 +703,14 @@ body > footer {
 
 @media (max-width: 720px) {
     .container { padding-inline: 16px; }
-    #hero.portada {
-        min-height: 0;
-        padding: min(430px, 104vw) 16px 28px;
+    #hero.portada { min-height: 0; padding: 18px 16px 28px; }
+    #hero.portada::before {
         background:
-            linear-gradient(transparent 260px, rgba(6, 9, 11, 0.9) 440px),
-            url('../img/portada-mobile.webp') center top / auto 480px no-repeat,
-            radial-gradient(90% 50% at 50% 30%, rgba(150, 78, 22, 0.3), transparent);
+            linear-gradient(transparent 230px, rgba(8, 6, 20, 0.94) 420px),
+            radial-gradient(70% 190px at 50% 170px, rgba(8, 6, 26, 0.5), transparent),
+            url('../img/bosque-mobile.webp') 62% top / auto 480px no-repeat;
     }
+    .portada-logo { height: min(300px, 78vw); }
     .portada .hero-story { font-size: 1.1rem; }
     .hero-cta { flex-direction: column; }
     .news-grid,
