@@ -96,8 +96,7 @@ a:hover { color: #fff; }
 .req-card,
 .panel-card,
 .faq-item,
-.thanks-card,
-.news-modal-content {
+.thanks-card {
     background: #d6be8d url('../img/pergamino.webp');
     color: var(--tinta);
     border: 3px solid #130c07;
@@ -112,22 +111,19 @@ a:hover { color: #fff; }
 .about-content h3,
 .req-card h3,
 .panel-card h3,
-.thanks-card h2,
-.news-modal-content :is(h2, h3) { color: var(--cuero); }
+.thanks-card h2 { color: var(--cuero); }
 
 .side-panel a:not(.btn),
 .legal-content a:not(.btn),
 .about-content a,
 .panel-card a:not(.btn),
-.faq-answer a,
-.news-modal-body a { color: var(--rojo-oscuro); font-weight: 700; }
+.faq-answer a { color: var(--rojo-oscuro); font-weight: 700; }
 
 .side-panel a:not(.btn):hover,
 .legal-content a:not(.btn):hover,
 .about-content a:hover,
 .panel-card a:not(.btn):hover,
-.faq-answer a:hover,
-.news-modal-body a:hover { color: #000; }
+.faq-answer a:hover { color: #000; }
 
 /* Madera: lo que cuelga o encuadra */
 .about-pillar-card,
@@ -325,8 +321,7 @@ body > header {
 .side-panel .side-menu a:hover { background: rgba(122, 23, 18, 0.12); color: var(--rojo-oscuro); }
 
 .news-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-.news-card { display: flex; flex-direction: column; padding: 14px; cursor: pointer; }
-.news-card-hidden { display: none; }
+.news-card { position: relative; display: flex; flex-direction: column; padding: 14px; }
 .news-card-image { border: 2px solid #1a0f07; overflow: hidden; }
 .news-card-image img { width: 100%; height: 190px; object-fit: cover; transition: transform 0.3s; }
 .news-card:hover .news-card-image img { transform: scale(1.04); }
@@ -336,6 +331,9 @@ body > header {
 .news-card-category::after { content: ' · '; }
 .news-card-date { text-transform: lowercase; }
 .news-card-title { font-size: 1.25rem; }
+.news-card-title a { color: inherit; text-decoration: none; }
+/* El enlace del título cubre toda la tarjeta */
+.news-card-title a::after { content: ''; position: absolute; inset: 0; }
 .news-card-excerpt { line-height: 1.5; }
 .news-card-footer {
     display: flex;
@@ -347,15 +345,8 @@ body > header {
     border-top: 1px solid rgba(90, 55, 20, 0.45);
     color: var(--tinta-tenue);
 }
-.news-card-readmore {
-    min-height: 40px;
-    padding: 4px 0;
-    border: 0;
-    background: none;
-    color: var(--rojo-oscuro);
-    font-weight: 700;
-}
-.news-card-readmore:hover { text-decoration: underline; }
+.news-card-readmore { padding: 6px 0; color: var(--rojo-oscuro); font-weight: 700; }
+.news-card:hover .news-card-readmore { text-decoration: underline; }
 
 .news-card:first-child { grid-column: 1 / -1; flex-direction: row; gap: 14px; }
 .news-card:first-child .news-card-image { flex: 0 0 300px; }
@@ -370,7 +361,9 @@ body > header {
     border: 2px solid #060a0b;
     border-radius: 7px;
     background: linear-gradient(#2c4b54, #14252a);
+    color: var(--hueso);
     font-weight: 700;
+    text-decoration: none;
 }
 .news-show-more:hover { filter: brightness(1.2); }
 
@@ -530,6 +523,21 @@ main.container { padding-block: 40px var(--aire); }
 .wiki-ruta { margin-bottom: 8px; }
 .wiki-texto { overflow-wrap: anywhere; }
 .wiki-texto img { margin-block: 14px; border: 2px solid #1a0f07; }
+.wiki-jugar { margin: 28px 0 0; padding-top: 16px; border-top: 1px solid rgba(90, 55, 20, 0.5); }
+.compartir { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 28px; }
+.compartir :is(a, button) {
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1px solid var(--cuero);
+    border-radius: 5px;
+    background: rgba(255, 246, 220, 0.45);
+    color: var(--rojo-oscuro);
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+}
+.noticia-datos { color: var(--tinta-tenue); }
+.noticia-imagen { width: 100%; max-height: 360px; margin-bottom: 18px; border: 2px solid #1a0f07; object-fit: cover; }
 .wiki-buscar { display: block; margin: 20px 0; font-weight: 700; }
 .wiki-buscar input {
     display: block;
@@ -627,47 +635,6 @@ body > footer {
 
 /* ---------- Ventanas ---------- */
 /* Van por encima del encabezado: main no debe crear su propia capa (z-index) */
-.news-modal { position: fixed; inset: 0; z-index: 100; display: none; place-items: center; padding: 16px; }
-.news-modal.active { display: grid; }
-.news-modal-overlay { position: absolute; inset: 0; background: rgba(3, 5, 6, 0.86); }
-.news-modal-content {
-    position: relative;
-    width: min(740px, 100%);
-    max-height: calc(100dvh - 32px);
-    padding: 24px clamp(18px, 4vw, 36px) 28px;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-}
-.news-modal-close {
-    position: sticky;
-    top: 0;
-    z-index: 2;
-    float: right;
-    width: 46px;
-    height: 46px;
-    margin: 0 0 8px 12px;
-    border: 2px solid #1a0705;
-    border-radius: 6px;
-    background: linear-gradient(#c33327, #7d1611);
-    color: #fff3da;
-    font-size: 1.7rem;
-    line-height: 1;
-}
-.news-modal-close:hover { filter: brightness(1.2); }
-.news-modal-header { display: flex; flex-wrap: wrap; gap: 4px 12px; padding-top: 10px; color: var(--tinta-tenue); }
-.news-modal-category { font-weight: 700; color: var(--rojo-oscuro); }
-.news-modal-date { text-transform: lowercase; }
-.news-modal-content h2 { margin-top: 8px; font-size: 1.65rem; }
-.news-modal-image { clear: both; margin-bottom: 18px; border: 2px solid #1a0f07; }
-.news-modal-image img { width: 100%; max-height: 300px; object-fit: cover; }
-.news-modal-body { overflow-wrap: anywhere; }
-.news-modal-footer { margin-top: 20px; padding-top: 14px; border-top: 1px solid rgba(90, 55, 20, 0.5); }
-.news-modal-meta-actions,
-.news-modal-social { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
-.news-modal-social { justify-content: flex-start; margin-top: 10px; }
-.news-modal-social a { display: grid; place-items: center; width: 44px; height: 44px; color: var(--rojo-oscuro); font-size: 1.2rem; text-decoration: none; }
-.news-copy-link-btn { min-height: 44px; padding: 8px 14px; border: 1px solid var(--cuero); border-radius: 5px; background: rgba(255, 246, 220, 0.45); }
-
 .lightbox { position: fixed; inset: 0; z-index: 100; display: none; background: rgba(3, 5, 6, 0.93); }
 .lightbox-content-container { position: absolute; inset: 0; display: grid; place-items: center; padding: 60px 16px 16px; pointer-events: none; }
 .lightbox-content-container > * { pointer-events: auto; }

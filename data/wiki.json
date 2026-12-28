@@ -11,14 +11,14 @@
           "id": 1,
           "title": "Bienvenidos a la Wiki",
           "slug": "bienvenidos",
-          "content": "<p>La <strong>Wiki de Arcanus Online</strong> reúne toda la información oficial sobre el juego: guías para nuevos jugadores, explicación de mecánicas, detalles de clases, razas y mucho más.</p>\n<p>Podés navegar por las categorías desde el menú lateral. Si no encontrás lo que buscás, unite a nuestro <a href=\"https://discord.com/invite/DYFFeHKyw7\" target=\"_blank\" rel=\"noopener noreferrer\">Discord oficial</a> y preguntá en el canal de soporte.</p>",
+          "content": "<p>La <strong>Wiki de Arcanus Online</strong> reúne toda la información oficial sobre el juego: <a href=\"/wiki/como-empezar.html\">guías para nuevos jugadores</a>, <a href=\"/wiki/sistema-de-combate.html\">explicación de mecánicas</a>, detalles de clases, razas y mucho más.</p>\n<p>Podés navegar por las categorías desde el menú lateral. Si no encontrás lo que buscás, unite a nuestro <a href=\"https://discord.com/invite/DYFFeHKyw7\" target=\"_blank\" rel=\"noopener noreferrer\">Discord oficial</a> y preguntá en el canal de soporte.</p>",
           "order": 1
         },
         {
           "id": 2,
           "title": "Cómo empezar a jugar",
           "slug": "como-empezar",
-          "content": "<p>Para comenzar tu aventura en Arcanus Online solo necesitás seguir estos pasos:</p>\n<ul>\n<li><strong>Descargá el cliente</strong> desde la sección de descargas de la web.</li>\n<li><strong>Instalá el juego</strong> y ejecutalo como administrador.</li>\n<li><strong>Creá tu cuenta</strong> y tu primer personaje.</li>\n<li><strong>Buscá en Ullathorpe al NPC de armadura roja</strong> y entregale unas pieles de lobo para obtener el nivel máximo y probar el PvP.</li>\n</ul>\n<p>Si no te gusta tu personaje, usá <strong>/resetpj</strong> las veces que quieras hasta que quede como vos querés.</p>",
+          "content": "<p>Para comenzar tu aventura en Arcanus Online solo necesitás seguir estos pasos:</p>\n<ul>\n<li><strong>Descargá el cliente</strong> desde la <a href=\"/descargar-argentum-online.html\">página de descarga</a>.</li>\n<li><strong>Instalá el juego</strong> y ejecutalo como administrador.</li>\n<li><strong>Creá tu cuenta</strong> y tu primer personaje.</li>\n<li><strong>Buscá en Ullathorpe al NPC de armadura roja</strong> y entregale unas pieles de lobo para obtener el nivel máximo y probar el <a href=\"/wiki/sistema-de-combate.html\">PvP</a>.</li>\n</ul>\n<p>Si no te gusta tu personaje, usá <a href=\"/wiki/reset-de-personaje.html\">/resetpj</a> las veces que quieras hasta que quede como vos querés.</p>",
           "order": 2
         }
       ]
@@ -32,14 +32,14 @@
           "id": 3,
           "title": "Sistema de combate",
           "slug": "sistema-de-combate",
-          "content": "<p>El combate de Arcanus Online conserva los <strong>intervalos y mecánicas clásicas</strong> de Argentum Online. Los enfrentamientos se basan en:</p>\n<ul>\n<li><strong>Clases y builds:</strong> cada clase tiene habilidades únicas y roles definidos.</li>\n<li><strong>Equipamiento:</strong> armas, armaduras y objetos especiales que potencian tu personaje.</li>\n<li><strong>Táctica de grupo:</strong> coordiná ataques, curaciones y controles para dominar los agites.</li>\n</ul>\n<p>Practicá en áreas seguras o con amigos antes de lanzarte a zonas PvP abiertas.</p>",
+          "content": "<p>El combate de Arcanus Online conserva los <strong>intervalos y mecánicas clásicas</strong> de Argentum Online. Los enfrentamientos se basan en:</p>\n<ul>\n<li><strong>Clases y builds:</strong> cada clase (como el <a href=\"/wiki/guerrero.html\">Guerrero</a>, el <a href=\"/wiki/mago.html\">Mago</a> o el <a href=\"/wiki/paladin.html\">Paladín</a>) tiene habilidades únicas y roles definidos.</li>\n<li><strong>Equipamiento:</strong> armas, armaduras y objetos especiales que potencian tu personaje.</li>\n<li><strong>Táctica de grupo:</strong> coordiná ataques, curaciones y controles para dominar los agites.</li>\n</ul>\n<p>Practicá en áreas seguras o con amigos antes de lanzarte a zonas PvP abiertas.</p>",
           "order": 1
         },
         {
           "id": 4,
           "title": "Reset de personaje",
           "slug": "reset-de-personaje",
-          "content": "<p>El comando <strong>/resetpj</strong> permite reiniciar tu personaje conservando ciertos progresos y empezar de nuevo con otra build.</p>\n<p>Usalo cuantas veces quieras para experimentar diferentes clases, razas y estrategias sin perder el vínculo con tu cuenta.</p>",
+          "content": "<p>El comando <strong>/resetpj</strong> permite reiniciar tu personaje conservando ciertos progresos y empezar de nuevo con otra build.</p>\n<p>Usalo cuantas veces quieras para experimentar diferentes clases (como el <a href=\"/wiki/guerrero.html\">Guerrero</a> o el <a href=\"/wiki/mago.html\">Mago</a>), razas y estrategias sin perder el vínculo con tu cuenta.</p>",
           "order": 2
         }
       ]
@@ -53,21 +53,21 @@
           "id": 5,
           "title": "Guerrero",
           "slug": "guerrero",
-          "content": "<p>El <strong>Guerrero</strong> es la clase cuerpo a cuerpo por excelencia. Destaca por su alta resistencia, gran daño físico y capacidad para liderar el frente de batalla.</p>\n<p>Es ideal para jugadores que disfrutan del combate directo, el uso de armas pesadas y proteger a sus aliados en agites masivos.</p>",
+          "content": "<p>El <strong>Guerrero</strong> es la clase cuerpo a cuerpo por excelencia. Destaca por su alta resistencia, gran daño físico y capacidad para liderar el frente de batalla.</p>\n<p>Es ideal para jugadores que disfrutan del <a href=\"/wiki/sistema-de-combate.html\">combate directo</a>, el uso de armas pesadas y proteger a sus aliados en agites masivos.</p>",
           "order": 1
         },
         {
           "id": 6,
           "title": "Mago",
           "slug": "mago",
-          "content": "<p>El <strong>Mago</strong> domina el poder arcano y puede infligir gran daño mágico a distancia. Sus hechizos de área son letales en enfrentamientos grupales, aunque su resistencia física es baja.</p>\n<p>Requiere buen posicionamiento y gestión de mana para rendir al máximo.</p>",
+          "content": "<p>El <strong>Mago</strong> domina el poder arcano y puede infligir gran daño mágico a distancia. Sus hechizos de área son letales en <a href=\"/wiki/sistema-de-combate.html\">enfrentamientos grupales</a>, aunque su resistencia física es baja.</p>\n<p>Requiere buen posicionamiento y gestión de mana para rendir al máximo.</p>",
           "order": 2
         },
         {
           "id": 7,
           "title": "Paladín",
           "slug": "paladin",
-          "content": "<p>El <strong>Paladín</strong> combina capacidad de combate cuerpo a cuerpo con magia de soporte y curación. Es una clase versátil que puede adaptarse tanto al ataque como a la defensa según la necesidad del grupo.</p>",
+          "content": "<p>El <strong>Paladín</strong> combina capacidad de <a href=\"/wiki/sistema-de-combate.html\">combate cuerpo a cuerpo</a> con magia de soporte y curación. Es una clase versátil que puede adaptarse tanto al ataque como a la defensa según la necesidad del grupo.</p>",
           "order": 3
         }
       ]

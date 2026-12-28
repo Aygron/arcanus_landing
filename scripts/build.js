@@ -6,7 +6,7 @@
  *    and descargar-argentum-online.html.
  * 3. Keeps version metadata synchronized from data/descarga.json.
  * 4. Generates a clean, valid sitemap.xml without invalid #fragment URLs.
- * 5. Writes the publishable site to dist/, including the wiki pages (data/wiki.json).
+ * 5. Writes the publishable site to dist/, including the wiki (data/wiki.json) and news (data/noticias.json) pages.
  *
  * Usage: node scripts/build.js
  */
@@ -247,39 +247,31 @@ ${cardsHTML}
 }
 
 function buildNoticiasGrid(noticias) {
-    const cards = noticias.map((noticia, index) => {
+    const cards = noticias.slice(0, NEWS_VISIBLE_LIMIT).map((noticia) => {
         const fecha = formatStaticDate(noticia.fecha);
         const hasImage = noticia.imagen && noticia.imagen.trim() !== '';
-        const hiddenClass = index >= NEWS_VISIBLE_LIMIT ? ' news-card-hidden' : '';
         const isBanner = hasImage && noticia.imagen.includes('fondo_banner');
         const dims = isBanner ? ' width="1568" height="896"' : ' width="400" height="400"';
 
-        return `                <article class="news-card${hiddenClass}" data-news-id="${noticia.id}">
+        return `                <article class="news-card">
                     ${hasImage ? `<div class="news-card-image"><img src="${escapeHtml(noticia.imagen)}" alt="${escapeHtml(noticia.titulo)}"${dims} loading="lazy" decoding="async"></div>` : ''}
                     <div class="news-card-body">
                         <div class="news-card-top">
                             <span class="news-card-category">${escapeHtml(noticia.categoria)}</span>
                             <span class="news-card-date">${fecha}</span>
                         </div>
-                        <h3 class="news-card-title">${escapeHtml(noticia.titulo)}</h3>
+                        <h3 class="news-card-title"><a href="${newsPath(noticia)}">${escapeHtml(noticia.titulo)}</a></h3>
                         <p class="news-card-excerpt">${escapeHtml(noticia.resumen)}</p>
                         <div class="news-card-footer">
                             <span class="news-card-author">por ${escapeHtml(noticia.autor)}</span>
-                            <button type="button" class="news-card-readmore" data-news-id="${noticia.id}" aria-label="Leer noticia: ${escapeHtml(noticia.titulo)}">Leer más &rarr;</button>
+                            <span class="news-card-readmore" aria-hidden="true">Leer más &rarr;</span>
                         </div>
                     </div>
                 </article>`;
     }).join('\n');
 
-    let showMoreBtn = '';
-    if (noticias.length > NEWS_VISIBLE_LIMIT) {
-        const hiddenCount = noticias.length - NEWS_VISIBLE_LIMIT;
-        showMoreBtn = `\n                <button type="button" class="news-show-more" id="news-show-more">
-                    <i class="fas fa-newspaper" aria-hidden="true"></i> Ver noticias anteriores (${hiddenCount} más)
-                </button>`;
-    }
-
-    return `${cards}${showMoreBtn}`;
+    return `${cards}
+                <a href="/noticias/" class="news-show-more"><i class="fas fa-newspaper" aria-hidden="true"></i> Ver todas las noticias</a>`;
 }
 
 function buildFAQSection(data) {
@@ -434,15 +426,68 @@ function wikiEntries(wiki) {
 }
 
 function plainText(html, max) {
-    const text = String(html).replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+    const text = String(html)
+        // Un enlace o una negrita no separan palabras: "<a>guías</a>, ..." no lleva espacio antes de la coma
+        .replace(/<\/?(?:a|b|em|i|span|strong|u)\b[^>]*>/g, '')
+        .replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
     if (text.length <= max) return text;
     return `${text.slice(0, max).replace(/\s+\S*$/, '')}…`;
 }
 
-function buildWikiPage(wiki, entry, hashes, headerTemplate, footerTemplate) {
+// Página completa con el formato de la wiki: contenido y menú lateral
+function buildPortalPage({ file, title, description, image, head = '', body, asideLabel, aside }, { hashes, headerTemplate, footerTemplate, externalCss }) {
+    const url = `${BASE_URL}/${file.replace(/index\.html$/, '')}`;
+    const html = `<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>${escapeHtml(title.page)}</title>
+    <meta name="description" content="${escapeHtml(description)}">
+    <link rel="canonical" href="${url}">
+    <meta property="og:site_name" content="Arcanus Online">
+    <meta property="og:locale" content="es_AR">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="${url}">
+    <meta property="og:title" content="${escapeHtml(title.short)}">
+    <meta property="og:description" content="${escapeHtml(description)}">
+    <meta property="og:image" content="${escapeHtml(image || `${BASE_URL}/img/og-banner.jpg`)}">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="/img/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+${externalCss}
+    <link rel="stylesheet" href="/css/style.min.css">
+    <script src="/js/main.js"></script>${head}
+</head>
+<body>
+    <!-- BUILD:HEADER -->
+    <!-- /BUILD:HEADER -->
+
+    <main class="portal container wiki">
+        <article class="legal-content">
+${body}
+        </article>
+        <aside class="side" aria-label="${asideLabel}">
+            <nav class="side-panel" aria-label="${asideLabel}">
+${aside}
+            </nav>
+        </aside>
+    </main>
+
+    <!-- BUILD:FOOTER -->
+    <!-- /BUILD:FOOTER -->
+</body>
+</html>
+`;
+    return optimizeHeadAndScripts(injectSharedPartials(html, file.replace(/index\.html$/, ''), headerTemplate, footerTemplate), hashes);
+}
+
+const PLAY_CTA = `            <p class="wiki-jugar">¿Todavía no jugás? <a href="/descargar-argentum-online.html">Descargá Arcanus Online gratis</a> y mirá <a href="/wiki/como-empezar.html">cómo empezar</a>.</p>`;
+
+function buildWikiPage(wiki, entry, shared) {
     const title = entry ? entry.title : wiki.title;
     const description = entry ? plainText(entry.content, 155) : wiki.subtitle;
-    const url = `${BASE_URL}/wiki/${entry ? `${entry.slug}.html` : ''}`;
 
     const menu = wiki.categories.map(c => `                <h2>${escapeHtml(c.title)}</h2>
                 <ul class="side-menu">
@@ -454,7 +499,8 @@ ${c.entries.map(e => `                    <li><a href="/wiki/${e.slug}.html"${en
             <h1>${escapeHtml(entry.title)}</h1>
             <div class="wiki-texto">
 ${entry.content}
-            </div>`
+            </div>
+${PLAY_CTA}`
         : `            <h1>${escapeHtml(wiki.title)}</h1>
             <p>${escapeHtml(wiki.subtitle)}</p>
             <label class="wiki-buscar">Buscar en la wiki
@@ -468,53 +514,119 @@ ${c.entries.map(e => `                    <li data-buscar="${escapeHtml(`${e.tit
             </section>`).join('\n')}
             <p id="wiki-nada" role="status" hidden>No encontramos nada con esas palabras.</p>`;
 
-    const html = `<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>${escapeHtml(entry ? `${title} | Wiki de Arcanus Online` : title)}</title>
-    <meta name="description" content="${escapeHtml(description)}">
-    <link rel="canonical" href="${url}">
-    <meta property="og:type" content="article">
-    <meta property="og:url" content="${url}">
-    <meta property="og:title" content="${escapeHtml(title)}">
-    <meta property="og:description" content="${escapeHtml(description)}">
-    <meta property="og:image" content="${BASE_URL}/img/og-banner.jpg">
-    <link rel="icon" type="image/png" href="/img/favicon.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-{{FUENTES}}
-    <link rel="stylesheet" href="/css/style.min.css">
-    <script src="/js/main.js"></script>
-</head>
-<body>
-    <!-- BUILD:HEADER -->
-    <!-- /BUILD:HEADER -->
+    return buildPortalPage({
+        file: `wiki/${entry ? entry.slug : 'index'}.html`,
+        title: { page: entry ? `${title} | Wiki de Arcanus Online` : title, short: title },
+        description,
+        body,
+        asideLabel: 'Temas de la wiki',
+        aside: menu,
+    }, shared);
+}
 
-    <main class="portal container wiki">
-        <article class="legal-content">
-${body}
-        </article>
-        <aside class="side" aria-label="Temas de la wiki">
-            <nav class="side-panel" aria-label="Temas de la wiki">
-${menu}
-            </nav>
-        </aside>
-    </main>
+// --- Noticias: una página por noticia ---
 
-    <!-- BUILD:FOOTER -->
-    <!-- /BUILD:FOOTER -->
-</body>
-</html>
-`;
-    return optimizeHeadAndScripts(injectSharedPartials(html, 'wiki/', headerTemplate, footerTemplate), hashes);
+// La dirección usa solo el id: corregir un título no rompe los enlaces ya compartidos
+function newsPath(noticia) {
+    if (!/^\d+$/.test(noticia.id)) throw new Error(`Id de noticia inválido: ${noticia.id}`);
+    return `/noticias/${noticia.id}.html`;
+}
+
+// En data/ las imágenes propias son relativas a la portada (img/...)
+function fromRoot(src) {
+    return /^(?:[a-z]+:|\/)/i.test(src) ? src : `/${src}`;
+}
+
+function newsDate(noticia) {
+    return `<time datetime="${escapeHtml(noticia.fecha)}">${formatStaticDate(noticia.fecha).toLowerCase()}</time>`;
+}
+
+function buildShareLinks(noticia) {
+    const url = encodeURIComponent(BASE_URL + newsPath(noticia));
+    const texto = encodeURIComponent(noticia.titulo);
+    const redes = [
+        ['WhatsApp', 'fab fa-whatsapp', `https://wa.me/?text=${texto}%20${url}`],
+        ['Facebook', 'fab fa-facebook-f', `https://www.facebook.com/sharer/sharer.php?u=${url}`],
+        ['X', 'fab fa-twitter', `https://x.com/intent/post?text=${texto}&amp;url=${url}`],
+    ];
+    return `            <div class="compartir">
+                <strong>Compartir:</strong>
+${redes.map(([red, icono, href]) => `                <a href="${href}" target="_blank" rel="noopener noreferrer"><i class="${icono}" aria-hidden="true"></i> ${red}</a>`).join('\n')}
+                <button type="button" data-copiar="${BASE_URL}${newsPath(noticia)}">Copiar enlace</button>
+            </div>`;
+}
+
+function buildNewsPage(noticias, noticia, shared) {
+    const others = noticias.filter(n => n !== noticia).slice(0, 5);
+    const imagen = (noticia.imagen || '').trim();
+    const imageUrl = imagen ? new URL(fromRoot(imagen), BASE_URL).href : '';
+    const contenido = noticia.contenido.replace(/((?:src|href)=")(?=(?:img|data)\/)/g, '$1/');
+    const resumen = noticia.resumen || '';
+    // Algunas noticias empiezan repitiendo el resumen
+    const lead = resumen && !plainText(contenido, Infinity).startsWith(resumen) ? `            <p>${escapeHtml(resumen)}</p>\n` : '';
+    const schema = {
+        '@context': 'https://schema.org',
+        '@type': 'BlogPosting',
+        headline: noticia.titulo,
+        datePublished: noticia.fecha,
+        author: { '@type': 'Person', name: noticia.autor },
+        publisher: { '@type': 'Organization', name: 'Arcanus Online', url: `${BASE_URL}/` },
+        ...(imageUrl && { image: imageUrl }),
+        mainEntityOfPage: BASE_URL + newsPath(noticia),
+    };
+
+    return buildPortalPage({
+        file: newsPath(noticia).slice(1),
+        title: { page: `${noticia.titulo} | Arcanus Online`, short: noticia.titulo },
+        description: plainText(`${lead} ${contenido}`, 155),
+        // Las imágenes de las noticias suelen ser capturas chicas, que al compartir salen como miniatura. Para la
+        // vista previa se usa la tarjeta de 1200 px que dibuja el backoffice o, si no hay, el banner general.
+        image: noticia.tarjeta ? new URL(fromRoot(noticia.tarjeta), BASE_URL).href : '',
+        head: `\n    <meta property="article:published_time" content="${escapeHtml(noticia.fecha)}">` +
+             `\n    <script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`,
+        body: `            <p class="wiki-ruta"><a href="/noticias/">Noticias</a> / ${escapeHtml(noticia.categoria)}</p>
+            <h1>${escapeHtml(noticia.titulo)}</h1>
+            <p class="noticia-datos">${newsDate(noticia)} · por ${escapeHtml(noticia.autor)}</p>
+${imagen ? `            <img class="noticia-imagen" src="${escapeHtml(fromRoot(imagen))}" alt="">\n` : ''}${lead}            <div class="wiki-texto">
+${contenido}
+            </div>
+${buildShareLinks(noticia)}
+${PLAY_CTA}`,
+        asideLabel: 'Más noticias',
+        aside: `                <h2>Más noticias</h2>
+                <ul class="side-menu">
+${others.map(n => `                    <li><a href="${newsPath(n)}">${escapeHtml(n.titulo)}</a></li>`).join('\n')}
+                    <li><a href="/noticias/">Ver todas</a></li>
+                </ul>`,
+    }, shared);
+}
+
+function buildNewsIndex(noticias, shared) {
+    return buildPortalPage({
+        file: 'noticias/index.html',
+        title: { page: 'Noticias de Arcanus Online', short: 'Noticias de Arcanus Online' },
+        description: 'Novedades, eventos, notas del parche y actualizaciones de Arcanus Online, el servidor de Argentum Online del staff de Tierras del Sur.',
+        body: `            <h1>Noticias de Arcanus Online</h1>
+            <p>Novedades, eventos y actualizaciones del juego.</p>
+            <div class="wiki-categoria">
+                <ul>
+${noticias.map(n => `                    <li><a href="${newsPath(n)}">${escapeHtml(n.titulo)}</a><br><span class="noticia-datos">${escapeHtml(n.categoria)} · ${newsDate(n)}</span><br>${escapeHtml(n.resumen)}</li>`).join('\n')}
+                </ul>
+            </div>`,
+        asideLabel: 'Para empezar',
+        aside: `                <h2>Para empezar</h2>
+                <ul class="side-menu">
+                    <li><a href="/descargar-argentum-online.html">Descargar el juego</a></li>
+                    <li><a href="/wiki/como-empezar.html">Cómo empezar a jugar</a></li>
+                    <li><a href="/wiki/">Wiki</a></li>
+                </ul>`,
+    }, shared);
 }
 
 // --- Automated Sitemap Generator (zero #fragment URLs) ---
 
 // Sin <lastmod>: Google solo lo usa si la fecha es real para cada página
-function buildSitemap(wikiPages) {
+function buildSitemap(generatedPages) {
     const homeImages = [
         { loc: `${BASE_URL}/img/og-banner.jpg`, title: 'Arcanus Online - MMORPG Argentino basado en Argentum Online', caption: 'Banner oficial de Arcanus Online, sucesor de Tierras del Sur con motor gráfico renovado a +150 FPS' },
         { loc: `${BASE_URL}/img/1.webp`, title: 'Combate PvP en Arcanus Online', caption: 'Agite PvP clásico entre jugadores en Arcanus Online' },
@@ -525,7 +637,7 @@ function buildSitemap(wikiPages) {
         { loc: `${BASE_URL}/img/8.webp`, title: 'Mundo abierto de Arcanus Online', caption: 'Exploración de mapas clásicos en Arcanus Online' },
     ];
 
-    const pages = [...SITEMAP_PAGES.filter(p => fs.existsSync(path.join(ROOT, p.file))), ...wikiPages];
+    const pages = [...SITEMAP_PAGES.filter(p => fs.existsSync(path.join(ROOT, p.file))), ...generatedPages];
     const urlsXml = pages.map(page => {
         const fullLoc = `${BASE_URL}${page.loc}`;
         const hreflang = page.loc === '/' || page.loc.includes('argentum-online')
@@ -629,23 +741,30 @@ function build() {
     }
 
     const wikiPages = [null, ...articulos].map(e => ({ loc: `/wiki/${e ? `${e.slug}.html` : ''}`, changefreq: 'monthly', priority: e ? '0.6' : '0.7' }));
-    fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), buildSitemap(wikiPages), 'utf-8');
+    const newsPages = [
+        { loc: '/noticias/', changefreq: 'weekly', priority: '0.7' },
+        ...noticias.map(n => ({ loc: newsPath(n), changefreq: 'yearly', priority: '0.5' })),
+    ];
+    fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), buildSitemap([...wikiPages, ...newsPages]), 'utf-8');
 
     // dist/: la web lista para publicar
     // Se vacía sin borrar la carpeta: la vista previa puede tenerla abierta
     fs.mkdirSync(DIST_DIR, { recursive: true });
     for (const name of fs.readdirSync(DIST_DIR)) fs.rmSync(path.join(DIST_DIR, name), { recursive: true, force: true });
-    fs.mkdirSync(path.join(DIST_DIR, 'wiki'));
+    for (const dir of ['wiki', 'noticias']) fs.mkdirSync(path.join(DIST_DIR, dir));
     for (const dir of PUBLIC_DIRS) fs.cpSync(path.join(ROOT, dir), path.join(DIST_DIR, dir), { recursive: true });
     for (const file of [...SITE_PAGES, ...PUBLIC_FILES]) fs.copyFileSync(path.join(ROOT, file), path.join(DIST_DIR, file));
 
     const indexHtml = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf-8');
     const externalCss = indexHtml.match(/(?:<noscript>)?<link[^>]*(?:fonts\.googleapis\.com\/css2|font-awesome)[^>]*>(?:<\/noscript>)?/g).join('\n');
+    const shared = { hashes, headerTemplate, footerTemplate, externalCss };
     for (const entry of [null, ...articulos]) {
         if (entry && !/^[a-z0-9-]+$/.test(entry.slug)) throw new Error(`Dirección de wiki inválida: ${entry.slug}`);
-        const html = buildWikiPage(wiki, entry, hashes, headerTemplate, footerTemplate).replace('{{FUENTES}}', () => externalCss);
+        const html = buildWikiPage(wiki, entry, shared);
         fs.writeFileSync(path.join(DIST_DIR, 'wiki', `${entry ? entry.slug : 'index'}.html`), html, 'utf-8');
     }
+    fs.writeFileSync(path.join(DIST_DIR, 'noticias', 'index.html'), buildNewsIndex(noticias, shared), 'utf-8');
+    for (const noticia of noticias) fs.writeFileSync(path.join(DIST_DIR, newsPath(noticia)), buildNewsPage(noticias, noticia, shared), 'utf-8');
 
     console.log('✅ Build completed successfully!');
     console.log(`   - CSS minified: ${(rawCss.length / 1024).toFixed(1)} KB -> ${(minCss.length / 1024).toFixed(1)} KB`);
@@ -656,7 +775,7 @@ function build() {
     console.log(`   - Wiki: ${articulos.length} articles`);
     console.log(`   - FAQ: ${faq.items.length} items`);
     console.log(`   - Downloads: ${descarga.downloads.length} links`);
-    console.log(`   - Sitemap generated: ${SITEMAP_PAGES.length + wikiPages.length} canonical URLs`);
+    console.log(`   - Sitemap generated: ${SITEMAP_PAGES.length + wikiPages.length + newsPages.length} canonical URLs`);
 }
 
 build();

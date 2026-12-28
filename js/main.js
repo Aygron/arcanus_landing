@@ -9,137 +9,10 @@
         });
     });
 
-    let noticiasData = null;
-    let noticiasPromise = null;
-    let activeNewsId = null;
-
-    function formatDate(dateStr) {
-        const date = new Date(dateStr + 'T00:00:00');
-        if (Number.isNaN(date.getTime())) return String(dateStr || '');
-        const today = new Date();
-        today.setHours(0, 0, 0, 0);
-        const days = Math.round((today - date) / (1000 * 60 * 60 * 24));
-
-        if (days === 0) return 'hoy';
-        if (days === 1) return 'ayer';
-        if (days > 1 && days < 7) return 'hace ' + days + ' días';
-
-        const options = { day: 'numeric', month: 'short', year: 'numeric' };
-        return date.toLocaleDateString('es-AR', options).toUpperCase();
-    }
-
-    // --- Noticias (lazy-loaded on demand; cards are pre-rendered in HTML for SEO) ---
-
-    function ensureNoticiasLoaded() {
-        if (noticiasData) return Promise.resolve(noticiasData);
-        if (noticiasPromise) return noticiasPromise;
-
-        noticiasPromise = fetch('data/noticias.json')
-            .then((response) => {
-                if (!response.ok) throw new Error('HTTP ' + response.status);
-                return response.json();
-            })
-            .then((data) => {
-                noticiasData = data;
-                return data;
-            })
-            .catch((err) => {
-                noticiasPromise = null;
-                console.error('Error cargando noticias:', err);
-                return [];
-            });
-
-        return noticiasPromise;
-    }
-
+    // Los enlaces viejos (/#noticia-4) abrían una ventana en la portada; ahora cada noticia tiene su página
     function openNewsFromHash() {
         const match = window.location.hash.match(/^#noticia-(\d+)$/);
-        if (match) {
-            openNewsModal(match[1], false);
-        }
-    }
-
-    function showAllNoticias() {
-        document.querySelectorAll('.news-card-hidden').forEach((card) => {
-            card.classList.remove('news-card-hidden');
-        });
-        const btn = document.getElementById('news-show-more');
-        if (btn) btn.remove();
-    }
-
-    function openNewsModal(id, updateHash = true) {
-        const numericId = Number(id);
-        ensureNoticiasLoaded().then((list) => {
-            const noticia = list.find((n) => Number(n.id) === numericId);
-            if (!noticia) return;
-
-            const modal = document.getElementById('news-modal');
-            if (!modal) return;
-            activeNewsId = numericId;
-            const hasImage = noticia.imagen && noticia.imagen.trim() !== '';
-
-            document.getElementById('modal-category').textContent = noticia.categoria;
-            document.getElementById('modal-date').textContent = formatDate(noticia.fecha);
-            document.getElementById('modal-title').textContent = noticia.titulo;
-            document.getElementById('modal-body').innerHTML = noticia.contenido;
-            document.getElementById('modal-author').textContent = 'por ' + noticia.autor;
-
-            const copyBtn = document.getElementById('news-copy-link');
-            if (copyBtn) {
-                const label = copyBtn.querySelector('span');
-                if (label) label.textContent = 'Copiar enlace';
-            }
-
-            const imageWrap = document.getElementById('modal-image-wrap');
-            const image = document.getElementById('modal-image');
-            if (hasImage) {
-                image.src = noticia.imagen;
-                image.alt = noticia.titulo;
-                imageWrap.classList.remove('hidden');
-            } else {
-                imageWrap.classList.add('hidden');
-                image.src = '';
-            }
-
-            modal.classList.add('active');
-            modal.setAttribute('aria-hidden', 'false');
-            document.body.style.overflow = 'hidden';
-            modal.querySelector('.news-modal-close').focus();
-
-            if (updateHash && window.location.hash !== `#noticia-${numericId}`) {
-                history.replaceState(null, '', `#noticia-${numericId}`);
-            }
-        });
-    }
-
-    function closeNewsModal() {
-        const modal = document.getElementById('news-modal');
-        if (!modal) return;
-        const opener = document.querySelector(`.news-card-readmore[data-news-id="${activeNewsId}"]`);
-        modal.classList.remove('active');
-        modal.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
-        activeNewsId = null;
-        if (opener) opener.focus({ preventScroll: true });
-
-        if (/^#noticia-\d+$/.test(window.location.hash)) {
-            history.replaceState(null, '', window.location.pathname + window.location.search);
-        }
-    }
-
-    function copyActiveNewsLink(button) {
-        if (!activeNewsId) return;
-        const shareUrl = `${window.location.origin}${window.location.pathname}#noticia-${activeNewsId}`;
-        const label = button.querySelector('span');
-
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(shareUrl).then(() => {
-                if (label) label.textContent = '¡Enlace copiado!';
-                setTimeout(() => {
-                    if (label) label.textContent = 'Copiar enlace';
-                }, 2200);
-            }).catch(() => {});
-        }
+        if (match) window.location.replace('/noticias/' + match[1] + '.html');
     }
 
     // --- FAQ Accordion (event delegation + aria-expanded) ---
@@ -283,13 +156,10 @@
         initEstado();
         initWikiSearch();
 
-        // Only fetch noticias.json on load if deep-linking directly to a news item
-        if (/^#noticia-\d+$/.test(window.location.hash)) {
-            openNewsFromHash();
-        }
+        openNewsFromHash();
         window.addEventListener('hashchange', openNewsFromHash);
 
-        // Delegated click handlers (FAQ, News cards/modal, Lightbox)
+        // Delegated click handlers (FAQ, copy link, Lightbox)
         document.addEventListener('click', function (e) {
             const faqBtn = e.target.closest('.faq-question');
             if (faqBtn) {
@@ -297,25 +167,11 @@
                 return;
             }
 
-            if (e.target.closest('#news-show-more')) {
-                showAllNoticias();
-                return;
-            }
-
-            const copyBtn = e.target.closest('#news-copy-link');
+            const copyBtn = e.target.closest('[data-copiar]');
             if (copyBtn) {
-                copyActiveNewsLink(copyBtn);
-                return;
-            }
-
-            const newsTarget = e.target.closest('[data-news-id]');
-            if (newsTarget) {
-                openNewsModal(newsTarget.dataset.newsId);
-                return;
-            }
-
-            if (e.target.closest('[data-news-close]')) {
-                closeNewsModal();
+                navigator.clipboard.writeText(copyBtn.dataset.copiar)
+                    .then(() => { copyBtn.textContent = '¡Enlace copiado!'; })
+                    .catch(() => { window.prompt('Copiá el enlace:', copyBtn.dataset.copiar); });
                 return;
             }
 
@@ -342,19 +198,12 @@
             }
         });
 
-        // Keyboard support for modals & lightbox
+        // Keyboard support for lightbox
         document.addEventListener('keydown', function (e) {
-            const newsModal = document.getElementById('news-modal');
             const lightbox = document.getElementById('myLightbox');
 
-            if (e.key === 'Escape') {
-                if (newsModal && newsModal.classList.contains('active')) {
-                    closeNewsModal();
-                    return;
-                }
-                if (lightbox && lightbox.style.display === 'block') {
-                    closeLightbox();
-                }
+            if (e.key === 'Escape' && lightbox && lightbox.style.display === 'block') {
+                closeLightbox();
             }
 
             if (lightbox && lightbox.style.display === 'block') {
