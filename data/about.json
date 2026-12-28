@@ -1,26 +1,26 @@
 {
   "title": "¿Qué es Arcanus Online?",
-  "subtitle": "Un clásico de clásicos, hecho por gente que nunca dejó de jugarlo",
+  "subtitle": "Si alguna vez dijiste \"una vuelta más y me desconecto\", ya sabés de qué se trata",
   "sections": [
     {
-      "heading": "Un MMORPG argentino con raíces en Argentum Online",
-      "content": "<strong>Argentum Online</strong> marcó a toda una generación. Nosotros somos parte de ella: jugamos y administramos servidores durante años, y Arcanus es el que siempre quisimos tener. Combate entre jugadores, clases profundas y una economía movida por la comunidad."
+      "heading": "Venimos de esas mismas tierras",
+      "content": "Muchos nos criamos en un <strong>Argentum Online</strong> que un día apagó las luces. Nos quedaron los clanes, las rivalidades y las madrugadas enteras frente al monitor. Arcanus nació para prender esas luces otra vez."
     },
     {
-      "heading": "Las mismas mecánicas e intervalos que amás",
-      "content": "Mantenemos los <strong>gráficos originales, las fórmulas de combate y los intervalos exactos</strong>. Si jugaste AO, te vas a sentir en casa desde el primer minuto."
+      "heading": "El clásico, sin inventos raros",
+      "content": "Los <strong>gráficos, las fórmulas de combate y los intervalos</strong> son los que ya conocés. No vinimos a reinventar nada: tu mano se va a acordar sola en el primer agite."
     },
     {
-      "heading": "Motor gráfico renovado para un rendimiento superior",
-      "content": "El cliente clásico sufría en los agites masivos. El nuestro usa un <strong>motor gráfico renovado</strong> que supera los <strong>150 FPS</strong> sin perder el aspecto de siempre."
+      "heading": "Lo viejo funciona. Y ahora, mejor",
+      "content": "¿Te acordás de cuando se trababa todo justo en lo mejor de la pelea? Ya no: el <strong>motor gráfico renovado</strong> pasa los <strong>150 FPS</strong> y el juego se sigue viendo como lo recordás."
     },
     {
-      "heading": "Desarrollo continuo basado en la comunidad",
-      "content": "Las mejoras salen de las <strong>sugerencias y votaciones en Discord</strong>. El balance, los eventos y el contenido nuevo se deciden junto a los jugadores."
+      "heading": "Lo hacemos entre todos",
+      "content": "Proponés, votás y discutís en <strong>Discord</strong>, y de ahí salen el balance, los eventos y lo que se viene. Como en la taberna, pero nos escuchamos."
     },
     {
-      "heading": "¿Para quién es Arcanus Online?",
-      "content": "Para quien todavía se acuerda del nombre de su clan, para quien quiere volver a <strong>jugar Argentum Online</strong> y para quien busca un <strong>MMORPG 2D gratuito</strong> con PvP competitivo. Se descarga gratis para Windows."
+      "heading": "¿Es para vos?",
+      "content": "Si todavía te acordás del nombre de tu clan, sí. Si nunca jugaste y buscás un <strong>MMORPG 2D gratuito</strong> donde lo que vale es la mano, también. Lo descargás gratis para Windows."
     }
   ]
 }

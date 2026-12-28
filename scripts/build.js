@@ -386,7 +386,7 @@ ${mirrorsHTML}
 
                 <div class="security-buttons">
                     <h3><i class="fas fa-shield-virus" aria-hidden="true"></i> Verificación de Seguridad</h3>
-                    <p>Comprueba la seguridad de nuestros archivos en VirusTotal:</p>
+                    <p>Comprobá la seguridad de nuestros archivos en VirusTotal:</p>
                     <div class="security-grid">${virusTotalHTML}
                     </div>
                 </div>
@@ -453,7 +453,7 @@ function buildPortalPage({ file, title, description, image, head = '', body, asi
     <meta property="og:description" content="${escapeHtml(description)}">
     <meta property="og:image" content="${escapeHtml(image || `${BASE_URL}/img/og-arcanus.jpg`)}">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="icon" type="image/png" href="/img/favicon.png">
+    <link rel="icon" type="image/png" href="/img/icono-arcanus.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 ${externalCss}
